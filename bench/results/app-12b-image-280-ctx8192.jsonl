@@ -1,0 +1,7 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=8192, mtp=true, instructions=)","type":"tuning"}
+{"step":"読み込み","画像トークン":280,"sec":17.3819904,"avail_before":8627,"avail_mb":1131,"type":"step"}
+{"step":"図形 1","sec":10.02398656,"in":353,"tokens":369,"avail_mb":993,"ok":true,"text":"赤い丸は3つ、青い四角は2つあります。","type":"step"}
+{"step":"図形 2","sec":3.643228416,"in":20,"tokens":398,"avail_mb":1163,"ok":false,"text":"いちばん上の段は白です。","type":"step"}
+{"step":"レシート 1","sec":10.038163584,"in":345,"tokens":356,"avail_mb":1179,"ok":true,"text":"合計は1,141円です。","type":"step"}
+{"step":"レシート 2","sec":5.902759552,"in":22,"tokens":405,"avail_mb":1219,"ok":true,"text":"食パンの値段は265円で、買った日付は2027年1月15日です。","type":"step"}
+{"type":"done"}

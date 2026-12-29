@@ -1,0 +1,9 @@
+<!-- Adobe Spectrum 2 のアイコン（@adobe/spectrum-css-workflow-icons 5.0.0、Apache License 2.0）を変換した -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="20dp" android:height="20dp" android:viewportWidth="20" android:viewportHeight="20">
+    <path android:fillColor="#FF000000" android:pathData="M8.5,10.02114a1.5,1.5 0 1,0 3.0,0a1.5,1.5 0 1,0 -3.0,0z" />
+    <path android:fillColor="#FF000000" android:pathData="m10,8.5c-.82843,0-1.5.67157-1.5,1.5s.67157,1.5,1.5,1.5,1.5-.67157,1.5-1.5-.67157-1.5-1.5-1.5Z" />
+    <path android:fillColor="#FF000000" android:pathData="M2.5,10.02114a1.5,1.5 0 1,0 3.0,0a1.5,1.5 0 1,0 -3.0,0z" />
+    <path android:fillColor="#FF000000" android:pathData="M2.5,10.0a1.5,1.5 0 1,0 3.0,0a1.5,1.5 0 1,0 -3.0,0z" />
+    <path android:fillColor="#FF000000" android:pathData="M14.5,10.02114a1.5,1.5 0 1,0 3.0,0a1.5,1.5 0 1,0 -3.0,0z" />
+    <path android:fillColor="#FF000000" android:pathData="M14.5,10.0a1.5,1.5 0 1,0 3.0,0a1.5,1.5 0 1,0 -3.0,0z" />
+</vector>

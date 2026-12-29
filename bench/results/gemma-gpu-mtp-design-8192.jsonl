@@ -1,0 +1,18 @@
+{"battery_c":36.5,"battery_pct":100,"thermal":1,"power_save":false,"rss_mb":143,"peak_rss_mb":143,"model":"gemma-4-E2B-it.litertlm","backend":"GPU","mtp":true,"constrained":false,"max_tokens":8192,"soc":"MT6993","device":"CPH2797","type":"config"}
+{"step":"create","sec":0.012137344,"type":"design"}
+{"step":"turn1_long","kv_tokens":1842,"prefill":1833,"decoded":9,"text":"予約情報ですね。承知いたしました。","finish":"stop","sec":2.218024832,"type":"design"}
+{"step":"turn2_short","kv_tokens":1864,"prefill":18,"decoded":4,"text":"ひかり食堂","finish":"stop","sec":0.379862528,"type":"design"}
+{"step":"clone","kv_tokens":1864,"sec":0.001859712,"type":"design"}
+{"step":"clone_turn","kv_tokens":1893,"prefill":16,"decoded":13,"text":"06-6151-8454","finish":"stop","sec":0.702486912,"type":"design"}
+{"step":"base_after_clone","kv_tokens":1887,"prefill":16,"decoded":7,"text":"48431円","finish":"stop","sec":2.910544384,"type":"design"}
+{"step":"cancel","end":"java.util.concurrent.CancellationException: Task cancelled","ended":true,"cancel_ms":5.472512,"partial":"散歩は、心身の健康に多大なメリットをもたらします。まず、有酸素運動","kv_tokens":1934,"sec":2.010914176,"type":"design"}
+{"step":"after_cancel","error":"com.google.ai.edge.litertlm.LiteRtLmJniException: Failed to call nativeSendMessage: CANCELLED: Task cancelled","sec":0.007208448,"type":"design"}
+{"step":"checkpoint_cancel","kv_tokens":1864,"prefill":18,"decoded":4,"text":"ひかり食堂","finish":"stop","sec":6.35125504,"type":"design"}
+{"step":"rebuild","kv_tokens":1861,"prefill":1857,"decoded":4,"text":"ひかり食堂","finish":"stop","sec":1.496639616,"type":"design"}
+{"step":"tool_round","call":"[ToolCall(name=search_notes, arguments={query=合宿 集合時刻})]","call_s":1.43325568,"kv_tokens":451,"prefill":49,"decoded":21,"text":"合宿のメモが見つかりました。集合時刻は**7:45**です。","finish":"stop","sec":2.83598848,"type":"design"}
+{"step":"fill1","sec":1.972288128,"kv_tokens":1842,"text":"予約情報ですね。承知いたしました。","type":"design"}
+{"step":"fill2","sec":2.141813632,"kv_tokens":3660,"text":"予約情報ですね。承知いたしました。","type":"design"}
+{"step":"fill3","sec":2.39676352,"kv_tokens":5478,"text":"予約情報ですね。承知いたしました。","type":"design"}
+{"step":"fill4","sec":2.475186176,"kv_tokens":7296,"text":"予約情報ですね。承知いたしました。","type":"design"}
+{"step":"overflow","turn1":"1842 stop","turn2":"3660 stop","turn3":"5478 stop","turn4":"7296 stop","fail_at":5,"fail":"com.google.ai.edge.litertlm.LiteRtLmJniException: Failed to call nativeSendMessage: RESOURCE_EXHAUSTED: Not enough space","kv_tokens":7318,"prefill":18,"decoded":4,"text":"ひかり食堂","finish":"stop","sec":9.506719232,"type":"design"}
+{"battery_c":36.5,"battery_pct":100,"thermal":2,"power_save":false,"rss_mb":498,"peak_rss_mb":2691,"type":"done"}

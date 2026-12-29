@@ -1,0 +1,7 @@
+{"step":"ツールの往復","sec":38.968652416,"end":"Completed(text=集合時刻は7時45分です。, truncated=false)","times":"Preparing@0.0 Generating@0.1 Checking@21.8 RunningTool(@21.8 Generating@21.8 書き始め@28.6 終了@39.0","tools":"search_notes{\"query\":\"合宿\"}=Done","problem":"","type":"step"}
+{"step":"2件のツール","sec":70.94171264,"end":"Completed(text=合宿の予定は3月14日、集合は7時45分に駅前です。買い物は牛乳と卵です。, truncated=false)","times":"Preparing@0.0 Generating@0.0 Checking@31.7 RunningTool(@31.7 Checking@31.7 RunningTool(@31.7 Generating@31.7 書き始め@58.6 終了@70.9","tools":"search_notes{\"query\":\"合宿\"}=Done, search_notes{\"query\":\"買い物\"}=Done","problem":"","type":"step"}
+{"step":"直接 複製=false 1回目","sec":16.381784192,"stats":"GenStats(inputTokens=263, outputTokens=16, contextTokens=279)","calls":"[RawToolCall(name=search_notes, args={\"query\":\"合宿\"})]","type":"step"}
+{"step":"直接 複製=false 2回目","sec":21.784962688,"stats":"GenStats(inputTokens=12, outputTokens=15, contextTokens=332)","calls":"[]","type":"step"}
+{"step":"直接 複製=true 1回目","sec":35.842608768,"stats":"GenStats(inputTokens=263, outputTokens=16, contextTokens=279)","calls":"[RawToolCall(name=search_notes, args={\"query\":\"合宿\"})]","type":"step"}
+{"step":"直接 複製=true 2回目","sec":20.040254464,"stats":"GenStats(inputTokens=12, outputTokens=15, contextTokens=332)","calls":"[]","type":"step"}
+{"type":"done"}

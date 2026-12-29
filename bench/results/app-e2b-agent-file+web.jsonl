@@ -1,0 +1,10 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=, deep=false, reviews=2, web=false)","type":"tuning"}
+{"step":"取り込み","種類":"Text 6197字 冒頭1024字","type":"step"}
+{"step":"file","q":"年会費はいくらですか。","sec":3.576994048,"ok":true,"end":"Completed","見直し":0,"考えた字数":0,"tools":"","answers":"年会費は4,800円です。","avail_mb":5123,"type":"step"}
+{"step":"file","q":"退会の届け出は、いつまでに要りますか。","sec":1.552480512,"ok":true,"end":"Completed","見直し":0,"考えた字数":0,"tools":"","answers":"退会希望日の30日前までに届け出が必要です。","avail_mb":5128,"type":"step"}
+{"step":"file","q":"休みの日と電話番号を教えてください。","sec":2.883395072,"ok":true,"end":"Completed","見直し":0,"考えた字数":0,"tools":"","answers":"休みは1月20日（水）です。電話番号は03-1234-5678です。","avail_mb":5138,"type":"step"}
+{"step":"file","q":"雨のときはどこに集まりますか。","sec":0.754867968,"ok":true,"end":"Completed","見直し":0,"考えた字数":0,"tools":"","answers":"雨のときは体育館に集まります。","avail_mb":5144,"type":"step"}
+{"step":"file","q":"最初に送った掲示の、休みの曜日は？","sec":0.907775104,"ok":true,"end":"Completed","見直し":0,"考えた字数":0,"tools":"","answers":"最初に送った掲示の休みの曜日は水曜日です。","avail_mb":5143,"type":"step"}
+{"step":"web","q":"東京スカイツリーの高さと、開業した年月を Web","sec":4.922254208,"ok":true,"end":"Completed","見直し":0,"考えた字数":0,"tools":"web_search{\"query\":\"東京スカイツリーの高さ 開業年月\"}:Done<Tavily の利用回数の上限に達しました。代わりに Wikipedia だけを探しました。>","answers":"東京スカイツリーの高さは634メートルです。開業した年月は2012年5月22日です。","avail_mb":5127,"type":"step"}
+{"step":"web","q":"いまの日本の総理大臣は誰ですか。","sec":4.820902528,"ok":true,"end":"Completed","見直し":0,"考えた字数":0,"tools":"web_search{\"query\":\"現在の日本の総理大臣\"}:Done<Tavily の利用回数の上限に達しました。代わりに Wikipedia だけを探しました。>","answers":"現在の日本の総理大臣は高市早苗氏です。","avail_mb":5141,"type":"step"}
+{"type":"done"}

@@ -1,0 +1,11 @@
+{"battery_c":40.1,"battery_pct":100,"thermal":2,"power_save":false,"rss_mb":148,"peak_rss_mb":148,"mem_available_mb":8778,"model":"gemma-4-12B-it.litertlm","backend":"GPU","mtp":true,"constrained":false,"max_tokens":4096,"soc":"MT6993","device":"CPH2797","type":"config"}
+{"step":"create","sec":0.040605312,"type":"design"}
+{"step":"turn1_long","kv_tokens":1916,"prefill":1837,"decoded":79,"text":"```json\n{\n  \"shop\": \"ひかり食堂\",\n  \"date\": \"2026-10-25\",\n  \"time\": \"17:45\",\n  \"amount\": 48431,\n  \"phone\": \"06-6151-8454\"\n}\n```","finish":"stop","sec":64.056604288,"type":"design"}
+{"step":"turn2_short","kv_tokens":1942,"prefill":22,"decoded":4,"text":"ひかり食堂","finish":"stop","sec":7.937030656,"type":"design"}
+{"step":"clone","kv_tokens":1942,"sec":0.005316224,"type":"design"}
+{"step":"clone_turn","kv_tokens":1975,"prefill":20,"decoded":13,"text":"06-6151-8454","finish":"stop","sec":8.491587968,"type":"design"}
+{"step":"base_after_clone","kv_tokens":1968,"prefill":20,"decoded":6,"text":"48431","finish":"stop","sec":22.52296448,"type":"design"}
+{"step":"cancel","end":"java.util.concurrent.CancellationException: Task cancelled","ended":true,"cancel_ms":835.094144,"partial":"","kv_tokens":1994,"sec":2.881734656,"type":"design"}
+{"step":"after_cancel","error":"com.google.ai.edge.litertlm.LiteRtLmJniException: Failed to call nativeSendMessage: CANCELLED: Task cancelled","sec":0.261766912,"type":"design"}
+{"step":"checkpoint_cancel","kv_tokens":1942,"prefill":22,"decoded":4,"text":"ひかり食堂","finish":"stop","sec":92.905449728,"type":"design"}
+{"type": "error", "where": "driver", "message": "timeout 260s"}

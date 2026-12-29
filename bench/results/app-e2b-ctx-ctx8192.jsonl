@@ -1,0 +1,14 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=8192, mtp=true, instructions=)","type":"tuning"}
+{"step":"読み込み","sec":2.460530816,"ctx":8192,"avail_before":7662,"avail_mb":5859,"type":"step"}
+{"step":"短い依頼","sec":0.60684736,"first":0.602750336,"in":30,"tokens":33,"avail_mb":5790,"text":"こんにちは。","type":"step"}
+{"step":"記録 1","sec":1.317449856,"first":1.31404224,"in":1344,"tokens":1379,"avail_mb":5723,"text":"はい","type":"step"}
+{"step":"記録 2","sec":1.426524672,"first":1.422100992,"in":1345,"tokens":2726,"avail_mb":5729,"text":"はい","type":"step"}
+{"step":"記録 3","sec":1.640384896,"first":1.635853696,"in":1344,"tokens":4072,"avail_mb":5715,"text":"はい","type":"step"}
+{"step":"記録 4","sec":1.776826496,"first":1.768975872,"in":1343,"tokens":5417,"avail_mb":5754,"text":"はい","type":"step"}
+{"step":"質問 1","sec":0.452173056,"first":0.448650624,"in":15,"tokens":5437,"avail_mb":5749,"text":"4827","ok":true,"type":"step"}
+{"step":"質問 2","sec":0.435515392,"first":0.424772224,"in":13,"tokens":5454,"avail_mb":5733,"text":"すずらん","ok":true,"type":"step"}
+{"step":"質問 3","sec":0.909832192,"first":0.50010432,"in":19,"tokens":5482,"avail_mb":5732,"text":"木曜の18時です。","ok":true,"type":"step"}
+{"step":"質問 4","sec":0.676540032,"first":0.465489408,"in":12,"tokens":5501,"avail_mb":5795,"text":"青い灯台です。","ok":true,"type":"step"}
+{"step":"半分で作り直し","sec":2.174860928,"avail_mb":5811,"type":"step"}
+{"step":"作り直しの後","sec":0.413398272,"first":0.406156032,"in":15,"tokens":2749,"avail_mb":5810,"text":"4827","ok":true,"type":"step"}
+{"type":"done"}

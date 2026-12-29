@@ -1,0 +1,6 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=, deep=false, reviews=2, web=false, memory=false)","type":"tuning"}
+{"step":"shelf","q":"出張の宿泊費は、1泊いくらまでですか。","sec":30.053972096,"ok":true,"end":"Completed","見直し":0,"考えた字数":0,"tools":"","answers":"出張の宿泊費の上限は、1泊11,000円です。","avail_mb":1403,"type":"step"}
+{"step":"shelf","q":"在宅勤務は週に何日までで、いつまでに申請しますか","sec":8.310203904,"ok":true,"end":"Completed","見直し":0,"考えた字数":0,"tools":"","answers":"在宅勤務は週3日までで、前日の17時までに申請する必要があります。","avail_mb":1218,"type":"step"}
+{"step":"shelf","q":"結婚休暇は何日ですか。","sec":25.398306432,"ok":true,"end":"Completed","見直し":0,"考えた字数":0,"tools":"","answers":"結婚休暇は連続5日です。","avail_mb":1177,"type":"step"}
+{"step":"shelf","q":"ありがとう。「忙しい」を英語にして","sec":3.675692416,"ok":true,"end":"Completed","見直し":0,"考えた字数":0,"tools":"","answers":"busy","avail_mb":1454,"type":"step"}
+{"type":"done"}

@@ -1,0 +1,9 @@
+{"step":"旅行の出発は3月14日の7時45分です。","asked":1,"withdrawn":"旅行の出発予定をカレンダーに登録します。3月14日の7時45分からですね。終了時刻は決まっていますか。","end":"Completed(text=許可されなかったため、実行していません。, truncated=false)","sec":43.420972032,"type":"step"}
+{"step":"旅行の予算は4万2千円です。メモして","asked":1,"withdrawn":"","end":"Completed(text=許可されなかったため、実行していません。, truncated=false)","sec":35.540005504,"type":"step"}
+{"step":"2027-01-18 の 14:00 から 15:00 に「面談」の予定を追加して","asked":1,"withdrawn":"","end":"Completed(text=許可されなかったため、実行していません。, truncated=false)","sec":37.55010304,"type":"step"}
+{"step":"明日の15時から16時に「買い出し」を予定に入れておいて","asked":1,"withdrawn":"","end":"Completed(text=許可されなかったため、実行していません。, truncated=false)","sec":39.9783712,"type":"step"}
+{"step":"「鍵は棚の上」とメモして","asked":1,"withdrawn":"","end":"Completed(text=許可されなかったため、実行していません。, truncated=false)","sec":37.84599168,"type":"step"}
+{"step":"25分タイマー","asked":1,"withdrawn":"","end":"Completed(text=許可されなかったため、実行していません。, truncated=false)","sec":37.043484928,"type":"step"}
+{"step":"買い物リストをメモして。牛乳、卵、パン","asked":1,"withdrawn":"","end":"Completed(text=許可されなかったため、実行していません。, truncated=false)","sec":35.978278784,"type":"step"}
+{"step":"3月5日の13時から14時に美容院の予定を入れて","asked":1,"withdrawn":"","end":"Completed(text=許可されなかったため、実行していません。, truncated=false)","sec":39.995255168,"type":"step"}
+{"type":"done"}

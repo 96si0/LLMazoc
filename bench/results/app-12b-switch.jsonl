@@ -1,0 +1,6 @@
+{"step":"12B","load_s":20.831983872,"used":"12B","text":"東京です。","avail_mb":971,"type":"step"}
+{"step":"E2B へ","load_s":7.510476672,"used":"E2B","text":"東京です。","avail_mb":7027,"type":"step"}
+{"step":"12B へ戻す","load_s":22.247072896,"used":"12B","text":"東京です。","avail_mb":1282,"type":"step"}
+{"step":"解放後","avail_mb":7978,"type":"step"}
+{"step":"12B がないとき","load_s":5.96231872,"used":"E2B","text":"東京です。","avail_mb":7420,"type":"step"}
+{"type":"done"}

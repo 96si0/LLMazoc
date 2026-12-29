@@ -1,0 +1,10 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=)","type":"tuning"}
+{"step":"読み込み","sec":16.685212032,"ctx":4096,"avail_before":7468,"avail_mb":1249,"type":"step"}
+{"step":"短い依頼","sec":9.222368256,"first":7.134277504,"in":34,"tokens":55,"avail_mb":1215,"text":"承知いたしました。記録を提示してください。準備が整いましたら、質問にお答えします。","type":"step"}
+{"step":"記録 1","sec":36.172976256,"first":36.165509888,"in":1348,"tokens":1405,"avail_mb":1299,"text":"はい","type":"step"}
+{"step":"記録 2","sec":43.93112768,"first":43.918467584,"in":1349,"tokens":2756,"avail_mb":1248,"text":"はい","type":"step"}
+{"step":"質問 1","sec":11.831540224,"first":11.321648512,"in":19,"tokens":2782,"avail_mb":1137,"text":"4827です。","ok":true,"type":"step"}
+{"step":"質問 2","sec":10.353744768,"first":10.07563648,"in":17,"tokens":2805,"avail_mb":1132,"text":"すずらんです。","ok":true,"type":"step"}
+{"step":"半分で作り直し","sec":35.678543232,"avail_mb":1521,"type":"step"}
+{"step":"作り直しの後","sec":12.146516352,"first":11.886057472,"in":19,"tokens":1425,"avail_mb":1170,"text":"4827です。","ok":true,"type":"step"}
+{"type":"done"}

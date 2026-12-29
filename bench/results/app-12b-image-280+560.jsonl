@@ -1,0 +1,12 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=)","type":"tuning"}
+{"step":"読み込み","画像トークン":280,"sec":16.76852544,"avail_before":6102,"avail_mb":1215,"type":"step"}
+{"step":"図形 1","sec":9.445825536,"in":353,"tokens":369,"avail_mb":1215,"ok":true,"text":"赤い丸は3つ、青い四角は2つあります。","type":"step"}
+{"step":"図形 2","sec":3.559579904,"in":20,"tokens":398,"avail_mb":1265,"ok":false,"text":"いちばん上の段は白です。","type":"step"}
+{"step":"レシート 1","sec":9.238626304,"in":345,"tokens":356,"avail_mb":1233,"ok":true,"text":"合計は1,141円です。","type":"step"}
+{"step":"レシート 2","sec":5.902813568,"in":22,"tokens":405,"avail_mb":1356,"ok":true,"text":"食パンの値段は265円で、買った日付は2027年1月15日です。","type":"step"}
+{"step":"読み込み","画像トークン":560,"sec":18.218135168,"avail_before":1356,"avail_mb":1424,"type":"step"}
+{"step":"図形 1","sec":24.3363584,"in":627,"tokens":643,"avail_mb":1348,"ok":true,"text":"赤い丸は3つ、青い四角は2つあります。","type":"step"}
+{"step":"図形 2","sec":4.062205952,"in":20,"tokens":673,"avail_mb":1283,"ok":false,"text":"いちばん上の段はピンク色です。","type":"step"}
+{"step":"レシート 1","sec":22.651765632,"in":619,"tokens":630,"avail_mb":1302,"ok":true,"text":"合計は1,141円です。","type":"step"}
+{"step":"レシート 2","sec":5.780285568,"in":22,"tokens":679,"avail_mb":1290,"ok":true,"text":"食パンの値段は265円で、買った日付は2027年1月15日です。","type":"step"}
+{"type":"done"}

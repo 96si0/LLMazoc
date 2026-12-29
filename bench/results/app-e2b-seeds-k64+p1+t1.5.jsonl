@@ -1,0 +1,2 @@
+{"value":"Tuning(sampling=Sampling(topK=64, topP=1.0, temperature=1.5, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=)","type":"tuning"}
+{"type": "error", "where": "driver", "message": "timeout 100s"}

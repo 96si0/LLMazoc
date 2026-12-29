@@ -1,0 +1,8 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=, deep=false, reviews=2, web=false)","type":"tuning"}
+{"step":"deep2","q":"1から200までの整数のうち、3の倍数でも5の倍","sec":77.879381888,"ok":true,"最初":true,"end":"Completed","見直し":1,"考えた字数":2992,"tools":"","answers":"10732","avail_mb":5820,"type":"step"}
+{"step":"deep2","q":"10円、50円、100円の硬貨を使って、ちょうど","sec":151.363486592,"ok":true,"最初":false,"end":"Completed","見直し":2,"考えた字数":6485,"tools":"","answers":"10通り → 16通り","avail_mb":5713,"type":"step"}
+{"step":"deep2","q":"2027年1月1日は金曜日です。2027年に、1","sec":104.519827072,"ok":true,"最初":false,"end":"Completed","見直し":1,"考えた字数":3700,"tools":"","answers":"0 → 1回","avail_mb":5772,"type":"step"}
+{"step":"deep2","q":"1から500までの整数をすべて書き並べると、数字","sec":98.201437568,"ok":true,"最初":true,"end":"Completed","見直し":1,"考えた字数":4639,"tools":"","answers":"100","avail_mb":5884,"type":"step"}
+{"step":"deep2","q":"男子4人と女子3人が1列に並びます。女子どうしが","sec":88.577908224,"ok":true,"最初":true,"end":"Completed","見直し":1,"考えた字数":3968,"tools":"","answers":"1440","avail_mb":5879,"type":"step"}
+{"step":"deep2","q":"3の100乗を7で割った余りはいくつですか。 答","sec":74.267930496,"ok":true,"最初":true,"end":"Completed","見直し":1,"考えた字数":3805,"tools":"","answers":"4","avail_mb":5838,"type":"step"}
+{"type":"done"}

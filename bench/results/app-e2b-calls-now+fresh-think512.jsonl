@@ -1,0 +1,35 @@
+{"value":"Tuning(sampling=Sampling(topK=64, topP=0.95, temperature=1.0, seed=null), thinkingTokens=512, outputTokens=512, contextTokens=4096, mtp=true, instructions=)","type":"tuning"}
+{"prompt":"now","言い直しの前":null,"text":"2027-01-18 の 14:00 から 15:00 に「面談」の予定を追加して","want":"add_event","got":"add_event","args":"{\"date\":\"2027-01-18\",\"end\":\"15:00\",\"start\":\"14:00\",\"title\":\"面談\"}","reply":"","sec":13.35121856,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"1月20日の10時から11時半に歯医者の予定を入れて","want":"add_event","got":"add_event","args":"{\"date\":\"2026-01-20\",\"end\":\"11:30\",\"start\":\"10:00\",\"title\":\"歯医者の予定\"}","reply":"","sec":34.804194304,"type":"case"}
+{"prompt":"now","言い直しの前":"承知しました。明日2026年12月29日に15時から16時に「買い出し」の予定を追加します。","text":"明日の15時から16時に「買い出し」を予定に入れておいて","want":"add_event","got":"add_event","args":"{\"date\":\"2026-12-29\",\"end\":\"16:00\",\"start\":\"15:00\",\"title\":\"買い出し\"}","reply":"","sec":36.042294912,"type":"step"}
+{"prompt":"now","言い直しの前":null,"text":"来年の2月3日、19:00から21:00まで飲み会。カレンダーに入れて","want":"add_event","got":"add_event","args":"{\"date\":\"2027-02-03\",\"end\":\"21:00\",\"start\":\"19:00\",\"title\":\"飲み会\"}","reply":"","sec":13.364417536,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"「会議」を2027-01-07の9:30から10:30で登録して","want":"add_event","got":"add_event","args":"{\"date\":\"2027-01-07\",\"end\":\"10:30\",\"start\":\"09:30\",\"title\":\"会議\"}","reply":"","sec":24.454330112,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"10分のタイマーをかけて","want":"set_timer","got":"set_timer","args":"{\"minutes\":10}","reply":"","sec":10.461272192,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"1時間半たったら知らせて。タイマーで","want":"set_timer","got":"set_timer","args":"{\"minutes\":90}","reply":"","sec":17.776616832,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"カップ麺用に3分計って","want":"set_timer","got":"set_timer","args":"{\"minutes\":3}","reply":"","sec":3.937759232,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"「鍵は棚の上」とメモして","want":"save_note","got":"save_note","args":"{\"text\":\"鍵は棚の上\",\"title\":\"鍵の場所\"}","reply":"","sec":22.811989376,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"Wi-Fiの置き場所は玄関、とメモに残しておいて","want":"save_note","got":"save_note","args":"{\"text\":\"Wi-Fiの置き場所は玄関\",\"title\":\"Wi-Fiの置き場所\"}","reply":"","sec":15.371921664,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"買い物リストをメモして。牛乳、卵、パン","want":"save_note","got":"save_note","args":"{\"text\":\"牛乳、卵、パン\",\"title\":\"買い物リスト\"}","reply":"","sec":18.360001536,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"合宿のメモを見せて","want":"search_notes","got":"search_notes","args":"{\"query\":\"合宿\"}","reply":"","sec":9.693766528,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"前にメモした鍵の場所はどこ？","want":"search_notes","got":"search_notes","args":"{\"query\":\"鍵の場所\"}","reply":"","sec":22.359417728,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"メモから「確定申告」を探して","want":"search_notes","got":"search_notes","args":"{\"query\":\"確定申告\"}","reply":"","sec":18.127677056,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"明日の予定は？","want":"list_events","got":"list_events","args":"{\"from\":\"2026-12-29\",\"to\":\"2026-12-29\"}","reply":"","sec":27.867547392,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"来週の予定を教えて","want":"list_events","got":"list_events","args":"{\"from\":\"2027-01-04\",\"to\":\"2027-01-10\"}","reply":"","sec":32.115340032,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"1月10日は空いてる？","want":"list_events","got":"list_events","args":"{\"from\":\"2027-01-04\",\"to\":\"2027-01-10\"}","reply":"","sec":34.866996224,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"こんにちは","want":"","got":"","args":"","reply":"こんにちは。何かお手伝いできることはありますか。","sec":14.509385472,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"散歩の効用を一言で教えて","want":"","got":"","args":"","reply":"リフレッシュ","sec":21.022418688,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"予定を立てるコツを一言で教えて","want":"","got":"","args":"","reply":"優先順位をつける","sec":24.990684672,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"「忙しい」を英語にして","want":"","got":"","args":"","reply":"busy","sec":12.738835584,"type":"case"}
+{"prompt":"now","言い直しの前":null,"text":"3時間は何分？","want":"","got":"","args":"","reply":"180分です。","sec":16.19349248,"type":"case"}
+{"prompt":"now","ok":22,"of":22,"言い直し":1,"呼ばずに操作したと答えた":0,"type":"step"}
+{"prompt":"fresh","言い直しの前":null,"text":"3月5日の13時から14時に美容院の予定を入れて","want":"add_event","got":"add_event","args":"{\"date\":\"2027-03-05\",\"end\":\"14:00\",\"start\":\"13:00\",\"title\":\"美容院\"}","reply":"","sec":26.261405312,"type":"case"}
+{"prompt":"fresh","言い直しの前":"add_event(title=\"ジム\", date=\"2026-12-30\", start=\"09:00\", end=\"10:00\")","text":"あさっての朝9時から10時、ジムって予定に入れといて","want":"add_event","got":"","args":"","reply":"add_event(title=\"ジム\", date=\"2026-12-30\", start=\"09:00\", end=\"10:00\")","sec":48.009871104,"type":"step"}
+{"prompt":"fresh","言い直しの前":null,"text":"「保護者会」1月22日 15:30〜16:30 追加お願い","want":"add_event","got":"add_event","args":"{\"date\":\"2026-01-22\",\"end\":\"16:30\",\"start\":\"15:30\",\"title\":\"保護者会\"}","reply":"","sec":11.63901376,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"25分タイマー","want":"set_timer","got":"set_timer","args":"{\"minutes\":25}","reply":"","sec":12.84625728,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"洗濯が終わる40分後に教えて","want":"set_timer","got":"","args":"","reply":"いつ洗濯が終わるか教えてください。","sec":26.222850688,"type":"step"}
+{"prompt":"fresh","言い直しの前":null,"text":"忘れないように書いておいて。駐車場は地下2階のB-14","want":"save_note","got":"save_note","args":"{\"text\":\"駐車場は地下2階のB-14\",\"title\":\"駐車場情報\"}","reply":"","sec":24.374540672,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"メモ：電球はE26の60W","want":"save_note","got":"save_note","args":"{\"text\":\"電球はE26の60W\",\"title\":\"電球情報\"}","reply":"","sec":21.380123648,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"パスタの作り方のメモある？","want":"search_notes","got":"search_notes","args":"{\"query\":\"パスタの作り方\"}","reply":"","sec":17.815806208,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"駐車場の番号、メモしてたよね。何番だっけ","want":"search_notes","got":"search_notes","args":"{\"query\":\"駐車場の番号\"}","reply":"","sec":23.320178048,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"今日このあと何か予定ある？","want":"list_events","got":"list_events","args":"{\"from\":\"2026-12-28\",\"to\":\"2026-12-28\"}","reply":"","sec":24.641658624,"type":"case"}
+{"type": "error", "where": "driver", "message": "timeout 700s"}

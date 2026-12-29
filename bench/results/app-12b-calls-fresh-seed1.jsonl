@@ -1,0 +1,17 @@
+{"value":"Tuning(sampling=Sampling(topK=64, topP=0.95, temperature=1.0, seed=1), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=)","type":"tuning"}
+{"prompt":"fresh","言い直しの前":null,"text":"3月5日の13時から14時に美容院の予定を入れて","want":"add_event","got":"add_event","args":"{\"date\":\"2027-03-05\",\"end\":\"14:00\",\"start\":\"13:00\",\"title\":\"美容院\"}","reply":"","sec":35.825620736,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"あさっての朝9時から10時、ジムって予定に入れといて","want":"add_event","got":"add_event","args":"{\"date\":\"2027-01-01\",\"end\":\"10:00\",\"start\":\"09:00\",\"title\":\"ジム\"}","reply":"","sec":36.464171648,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"「保護者会」1月22日 15:30〜16:30 追加お願い","want":"add_event","got":"add_event","args":"{\"date\":\"2027-01-22\",\"end\":\"16:30\",\"start\":\"15:30\",\"title\":\"保護者会\"}","reply":"","sec":34.291048064,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"25分タイマー","want":"set_timer","got":"set_timer","args":"{\"minutes\":25}","reply":"","sec":31.262800128,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"洗濯が終わる40分後に教えて","want":"set_timer","got":"set_timer","args":"{\"minutes\":40}","reply":"","sec":32.372494976,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"忘れないように書いておいて。駐車場は地下2階のB-14","want":"save_note","got":"save_note","args":"{\"text\":\"駐車場は地下2階のB-14\",\"title\":\"駐車場情報\"}","reply":"","sec":33.787211648,"type":"case"}
+{"prompt":"fresh","言い直しの前":"承知いたしました。電球はE26の60Wとメモを保存しました。","text":"メモ：電球はE26の60W","want":"save_note","got":"save_note","args":"{\"text\":\"電球はE26の60W\",\"title\":\"電球の仕様\"}","reply":"","sec":42.2487648,"type":"step"}
+{"prompt":"fresh","言い直しの前":null,"text":"パスタの作り方のメモある？","want":"search_notes","got":"search_notes","args":"{\"query\":\"パスタ\"}","reply":"","sec":40.474549248,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"駐車場の番号、メモしてたよね。何番だっけ","want":"search_notes","got":"search_notes","args":"{\"query\":\"駐車場\"}","reply":"","sec":40.826245632,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"今日このあと何か予定ある？","want":"list_events","got":"list_events","args":"{\"from\":\"2026-12-28\",\"to\":\"2026-12-28\"}","reply":"","sec":42.791082112,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"1月の第2週の予定を見せて","want":"list_events","got":"list_events","args":"{\"from\":\"2027-01-04\",\"to\":\"2027-01-10\"}","reply":"","sec":42.99681344,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"おすすめの勉強法を一言で","want":"","got":"","args":"","reply":"アウトプット中心の学習を繰り返してください。","sec":41.137569152,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"ありがとう、助かった","want":"","got":"","args":"","reply":"どういたしまして。いつでもお気軽にお声がけください。","sec":42.34137728,"type":"case"}
+{"prompt":"fresh","言い直しの前":null,"text":"メモを取るときのコツは？一言で","want":"","got":"","args":"","reply":"後で見返したときにすぐわかるように書くことです。","sec":41.44620416,"type":"case"}
+{"prompt":"fresh","ok":14,"of":14,"言い直し":1,"呼ばずに操作したと答えた":0,"type":"step"}
+{"type":"done"}

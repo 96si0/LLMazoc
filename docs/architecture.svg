@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 930" width="1080" height="930" font-family="'Yu Gothic UI','Hiragino Sans','Noto Sans CJK JP','Noto Sans JP',sans-serif" role="img" aria-labelledby="t d">
+<title id="t">携帯向けローカルLLMハーネス 基本システム構成図</title>
+<desc id="d">Android端末の中に、画面、ハーネス本体、推論、ツール、保存領域を置き、端末の外との通信は、モデルのダウンロードと、利用者が入れたときの Web の調べものだけに使う。点線の部品は将来または条件付きの拡張。</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#43505c"/></marker>
+<style>
+.b{fill:#fff;stroke:#8795a1;stroke-width:1.3}
+.c{fill:#fff;stroke:#0b6e69;stroke-width:1.8}
+.k{fill:#0b6e69}
+.x{fill:#fff;stroke:#8795a1;stroke-width:1.3;stroke-dasharray:5 4}
+.h{font-size:17px;font-weight:600;fill:#17212b;text-anchor:middle}
+.s{font-size:13px;fill:#4a5763;text-anchor:middle}
+.w{fill:#fff}
+.g{font-size:14px;font-weight:600;fill:#0b5a56}
+.l{font-size:13px;fill:#26323d}
+.m{text-anchor:middle}.e{text-anchor:end}
+.p{fill:none;stroke:#43505c;stroke-width:1.5;marker-end:url(#a)}
+.q{marker-start:url(#a)}
+.o{stroke-dasharray:5 4}
+</style></defs>
+<rect width="1080" height="930" fill="#f7f9fa"/>
+<rect x="30" y="100" width="1020" height="706" rx="18" fill="#edf1f3" stroke="#a9b5be" stroke-width="1.5"/>
+<text class="g" x="50" y="128" style="fill:#43505c">Android 端末の中（会話の全文、添付、メモは外に送らない）</text>
+<rect x="50" y="262" width="980" height="162" rx="12" fill="#d9ebe9"/>
+<text class="g" x="70" y="287">ハーネス本体</text>
+
+<rect class="b" x="440" y="20" width="200" height="46" rx="23"/><text class="h" x="540" y="49">ユーザー</text>
+<rect class="b" x="390" y="140" width="300" height="80" rx="8"/><text class="h" x="540" y="174">画面</text><text class="s" x="540" y="199">チャット・添付・承認・設定</text>
+
+<rect class="c" x="70" y="300" width="240" height="100" rx="8"/><text class="h" x="190" y="336">コンテキスト管理</text><text class="s" x="190" y="360">会話状態の作成・圧縮</text><text class="s" x="190" y="380">トークンの配分</text>
+<rect class="k" x="420" y="300" width="240" height="100" rx="8"/><text class="h w" x="540" y="336">エージェントループ</text><text class="s w" x="540" y="360">生成・ツール実行・見直し</text><text class="s w" x="540" y="380">回数上限・中断・再開</text>
+<rect class="c" x="770" y="300" width="240" height="100" rx="8"/><text class="h" x="890" y="336">ツール検証・権限</text><text class="s" x="890" y="360">引数の形式チェック</text><text class="s" x="890" y="380">自動 / 要承認 / 禁止</text>
+
+<rect class="b" x="70" y="490" width="240" height="100" rx="8"/><text class="h" x="190" y="526">データ保存</text><text class="s" x="190" y="550">会話・添付・メモ・記録（正本）</text><text class="s" x="190" y="570">全文検索（SQLite）</text>
+<rect class="b" x="420" y="490" width="240" height="100" rx="8"/><text class="h" x="540" y="526">推論の共通窓口</text><text class="s" x="540" y="550">エンジンの差を吸収</text><text class="s" x="540" y="570">逐次出力・中断・異常の分類</text>
+<rect class="b" x="770" y="490" width="240" height="100" rx="8"/><text class="h" x="890" y="526">ツール群</text><text class="s" x="890" y="550">メモ・タイマー・カレンダー</text><text class="s" x="890" y="570">Web 検索・ページ・添付</text>
+
+<rect class="b" x="70" y="640" width="240" height="60" rx="8"/><text class="h" x="190" y="666">モデルファイル</text><text class="s" x="190" y="687">12B（予備は E2B）</text>
+<rect class="b" x="400" y="640" width="130" height="60" rx="8"/><text class="h" x="465" y="666">LiteRT-LM</text><text class="s" x="465" y="687">初版で使用</text>
+<rect class="x" x="550" y="640" width="130" height="60" rx="8"/><text class="h" x="615" y="666">llama.cpp</text><text class="s" x="615" y="687">GGUF採用時</text>
+<rect class="b" x="770" y="640" width="240" height="60" rx="8"/><text class="h" x="890" y="666">端末状態の監視</text><text class="s" x="890" y="687">発熱・メモリ・電池残量</text>
+<rect class="b" x="400" y="744" width="280" height="42" rx="8"/><text class="h" x="540" y="771">GPU＋MTP</text>
+
+<text class="g" x="540" y="888" text-anchor="middle" style="fill:#43505c">端末の外</text>
+<rect class="b" x="70" y="852" width="240" height="60" rx="8"/><text class="h" x="190" y="878">モデル配布元</text><text class="s" x="190" y="899">Hugging Face</text>
+<rect class="b" x="770" y="852" width="240" height="60" rx="8"/><text class="h" x="890" y="878">Web</text><text class="s" x="890" y="899">Tavily・Wikipedia・各サイト</text>
+
+<path class="p" d="M525 66V140"/><path class="p" d="M555 140V66"/><text class="l e" x="515" y="90">① 依頼</text><text class="l" x="565" y="90">⑦ 回答</text>
+<path class="p" d="M525 220V300"/><path class="p" d="M555 300V220"/>
+<path class="p q" d="M420 350H310"/><text class="l m" x="365" y="338">② 文脈作成</text>
+<path class="p" d="M525 400V490"/><path class="p" d="M555 490V400"/><text class="l e" x="515" y="463">③ 生成依頼</text><text class="l" x="565" y="463">トークン</text>
+<path class="p" d="M660 332H770"/><text class="l m" x="715" y="322">④ ツール案</text>
+<path class="p" d="M770 374H660"/><text class="l m" x="715" y="393">⑥ 実行結果</text>
+<path class="p" d="M875 400V490"/><path class="p" d="M905 490V400"/><text class="l e" x="865" y="463">⑤ 実行</text><text class="l" x="915" y="463">結果</text>
+<path class="p q o" d="M890 300V180H690"/><text class="l" x="704" y="170">承認の確認（端末や他アプリの変更）</text>
+<path class="p q" d="M190 400V490"/><text class="l" x="200" y="463">読み書き</text>
+<path class="p" d="M465 590V640"/><path class="p o" d="M615 590V640"/>
+<path class="p" d="M465 700V744"/><path class="p o" d="M615 700V744"/>
+<path class="p" d="M310 670H400"/><text class="l m" x="355" y="660">読み込み</text>
+<path class="p" d="M770 670H715V448H640V400"/><text class="l" x="724" y="622">抑制</text>
+<path class="p" d="M190 852V700"/><text class="l" x="200" y="776">アプリ内でダウンロード</text>
+<path class="p q o" d="M1010 540H1030V882H1010"/><text class="l e" x="1022" y="776">「Web」を入れたときだけ</text>
+</svg>

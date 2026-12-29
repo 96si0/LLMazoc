@@ -1,0 +1,13 @@
+{"step":"複製=false 私の名前は山田です。","first":0.86906752,"sec":1.186075648,"stats":"GenStats(inputTokens=26, outputTokens=5, contextTokens=31)","type":"step"}
+{"step":"複製=false 私の名前は何ですか。","first":0.305051392,"sec":0.3087808,"stats":"GenStats(inputTokens=13, outputTokens=5, contextTokens=49)","type":"step"}
+{"step":"複製=false 日本の首都はどこですか。","first":0.326281088,"sec":0.333103616,"stats":"GenStats(inputTokens=14, outputTokens=4, contextTokens=67)","type":"step"}
+{"step":"複製=true 私の名前は山田です。","first":0.362979456,"sec":1.937595776,"stats":"GenStats(inputTokens=26, outputTokens=5, contextTokens=31)","type":"step"}
+{"step":"複製=true 私の名前は何ですか。","first":0.31267712,"sec":0.324197504,"stats":"GenStats(inputTokens=13, outputTokens=5, contextTokens=49)","type":"step"}
+{"step":"複製=true 日本の首都はどこですか。","first":1.575678592,"sec":1.584907904,"stats":"GenStats(inputTokens=14, outputTokens=4, contextTokens=67)","type":"step"}
+{"step":"複製=false 私の名前は山田です。","first":0.300874112,"sec":0.522082432,"stats":"GenStats(inputTokens=26, outputTokens=5, contextTokens=31)","type":"step"}
+{"step":"複製=false 私の名前は何ですか。","first":0.315936896,"sec":0.326675968,"stats":"GenStats(inputTokens=13, outputTokens=5, contextTokens=49)","type":"step"}
+{"step":"複製=false 日本の首都はどこですか。","first":0.377287424,"sec":0.3867392,"stats":"GenStats(inputTokens=14, outputTokens=4, contextTokens=67)","type":"step"}
+{"step":"複製=true 私の名前は山田です。","first":0.395686144,"sec":1.849228032,"stats":"GenStats(inputTokens=26, outputTokens=5, contextTokens=31)","type":"step"}
+{"step":"複製=true 私の名前は何ですか。","first":0.3166784,"sec":0.319587968,"stats":"GenStats(inputTokens=13, outputTokens=5, contextTokens=49)","type":"step"}
+{"step":"複製=true 日本の首都はどこですか。","first":1.482194944,"sec":1.495593984,"stats":"GenStats(inputTokens=14, outputTokens=4, contextTokens=67)","type":"step"}
+{"type":"done"}

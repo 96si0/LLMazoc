@@ -1,0 +1,18 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=, deep=false, reviews=2, web=false)","type":"tuning"}
+{"init_s":3.110645632,"used":"gemma4-e2b","type":"engine"}
+{"id":"copy-00","kind":"copy","text":"9343.6, 2026-02-03, 78844358, 17:05, 09-4661-5582","sec":4.204219904,"in_tokens":89,"out_tokens":50,"stop":"Complete","calls":[],"type":"case"}
+{"id":"copy-02","kind":"copy","text":"8165.2, 2026-09-13, 16097179, 14:50, 04-7764-6461","sec":2.24191616,"in_tokens":89,"out_tokens":50,"stop":"Complete","calls":[],"type":"case"}
+{"id":"copy-04","kind":"copy","text":"6972.9, 2026-01-23, 33204146, 14:40, 06-3207-4962","sec":2.418536064,"in_tokens":89,"out_tokens":50,"stop":"Complete","calls":[],"type":"case"}
+{"id":"copy-06","kind":"copy","text":"1309.8, 2026-09-07, 5425012, 21:45, 04-1860-5414","sec":2.060531584,"in_tokens":88,"out_tokens":49,"stop":"Complete","calls":[],"type":"case"}
+{"id":"copy-08","kind":"copy","text":"2314.6, 2026-05-13, 8534172, 10:35, 04-2655-1582","sec":1.794722304,"in_tokens":88,"out_tokens":49,"stop":"Complete","calls":[],"type":"case"}
+{"id":"tool-00","kind":"tool","text":"","sec":1.211777024,"in_tokens":361,"out_tokens":14,"stop":"Complete","calls":[{"name":"set_timer","args":{"minutes":50}}],"type":"case"}
+{"id":"tool-02","kind":"tool","text":"","sec":2.116528128,"in_tokens":379,"out_tokens":39,"stop":"Complete","calls":[{"name":"record_expense","args":{"amount":29656,"date":"2026-04-11","item":"電球"}}],"type":"case"}
+{"id":"tool-04","kind":"tool","text":"","sec":1.07755136,"in_tokens":362,"out_tokens":15,"stop":"Complete","calls":[{"name":"set_timer","args":{"minutes":127}}],"type":"case"}
+{"id":"tool-06","kind":"tool","text":"","sec":2.129019648,"in_tokens":379,"out_tokens":39,"stop":"Complete","calls":[{"name":"record_expense","args":{"amount":10906,"date":"2026-04-12","item":"洗剤"}}],"type":"case"}
+{"id":"tool-08","kind":"tool","text":"","sec":1.121431936,"in_tokens":362,"out_tokens":15,"stop":"Complete","calls":[{"name":"set_timer","args":{"minutes":130}}],"type":"case"}
+{"id":"tool-10","kind":"tool","text":"","sec":2.03591232,"in_tokens":379,"out_tokens":39,"stop":"Complete","calls":[{"name":"record_expense","args":{"amount":19963,"date":"2026-10-18","item":"電球"}}],"type":"case"}
+{"id":"tool-12","kind":"tool","text":"","sec":1.184176896,"in_tokens":361,"out_tokens":14,"stop":"Complete","calls":[{"name":"set_timer","args":{"minutes":88}}],"type":"case"}
+{"id":"tool-14","kind":"tool","text":"","sec":2.068966656,"in_tokens":377,"out_tokens":37,"stop":"Complete","calls":[{"name":"record_expense","args":{"amount":672,"date":"2026-02-09","item":"洗剤"}}],"type":"case"}
+{"id":"tool-16","kind":"tool","text":"","sec":1.20413696,"in_tokens":361,"out_tokens":14,"stop":"Complete","calls":[{"name":"set_timer","args":{"minutes":62}}],"type":"case"}
+{"id":"tool-18","kind":"tool","text":"","sec":2.090852736,"in_tokens":379,"out_tokens":39,"stop":"Complete","calls":[{"name":"record_expense","args":{"amount":10676,"date":"2026-12-20","item":"電球"}}],"type":"case"}
+{"type":"done"}

@@ -1,0 +1,11 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=)","type":"tuning"}
+{"段階":"読み込み","取り除く":false,"type":"case"}
+{"段階":"会話を開いた","type":"case"}
+{"段階":"送信 1","text":"以上 / ","type":"case"}
+{"段階":"送信 2","text":"以上 / 以上 / ","type":"case"}
+{"段階":"送信 3","text":"以上 / 以上 / 以上 / ","type":"case"}
+{"取り除く":false,"回":1,"通った送信":3,"text":"以上 / 以上 / 以上 / ","why":"","type":"step"}
+{"段階":"読み込み","取り除く":true,"type":"case"}
+{"段階":"会話を開いた","type":"case"}
+{"取り除く":true,"回":1,"通った送信":0,"text":"以上","why":"Status Code: 13. Message: The new rendered string is shorter than the previous rendered string. \nold_string: <|turn>syst","type":"step"}
+{"type":"done"}

@@ -1,0 +1,18 @@
+{"step":"名前を伝える","sec":1.961289728,"end":"Completed(text=承知いたしました。山田さんですね。覚えておきます。, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"書いている途中で中断","cancel_ms":99.883136,"finished_before_cancel":false,"type":"step"}
+{"step":"中断後も続く","sec":2.798459648,"end":"Completed(text=山田です。, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"読んでいる途中で中断","cancel_ms":183.58003200000002,"finished_before_cancel":false,"type":"step"}
+{"step":"中断後も続く2","sec":3.033366016,"end":"Completed(text=山田です。, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"ツールの往復","sec":5.142413056,"end":"Completed(text=合宿の集合時刻は、3月14日の7:45です。, truncated=false)","tools":"search_notes{\"query\":\"合宿 集合時刻\"}=Done","problem":"","type":"step"}
+{"step":"2件のツール","sec":6.174778112,"end":"Completed(text=「合宿」のメモは「合宿の予定: 3月14日 集合 7:45 駅前」です。\n「買い物」のメモは「買い物: 牛乳と卵」です。, truncated=false)","tools":"search_notes{\"query\":\"合宿\"}=Done, search_notes{\"query\":\"買い物\"}=Done","problem":"","type":"step"}
+{"step":"書き込み直後に中断","cancel_ms":55.548672,"finished_before_cancel":false,"type":"step"}
+{"step":"作り直した後も覚えている","sec":4.325382144,"end":"Completed(text=予定の名前は「歯医者」、日付は「2027-01-15」です。, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"予定の追加回数","count":1,"type":"step"}
+{"step":"上限で切れる","sec":2.033424896,"end":"Completed(text=散歩は、心身の健康に多大なメリットをもたらします。\n\n**心身の健康**：適度な運動は、, truncated=true)","tools":"","problem":"","type":"step"}
+{"step":"長文1回目","sec":1.610826752,"end":"Completed(text=ひかり食堂, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"長文2回目","sec":3.442456448,"end":"Completed(text=ひかり食堂, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"長文3回目","sec":3.974070528,"end":"Completed(text=ひかり食堂, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"長文4回目","sec":3.754908544,"end":"Completed(text=ひかり食堂, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"長すぎる発言","sec":2.73450688,"end":"Failed(reason=ContextFull, text=)","tools":"","problem":"com.mobilellm.core.ModelException$ContextFull: 入力が文脈の容量を超えています / null","type":"step"}
+{"step":"その後も続く","sec":5.000234496,"end":"Completed(text=ひかり食堂, truncated=false)","tools":"","problem":"","type":"step"}
+{"type":"done"}

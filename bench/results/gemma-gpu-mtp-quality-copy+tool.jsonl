@@ -1,0 +1,33 @@
+{"battery_c":38.5,"battery_pct":100,"thermal":2,"power_save":false,"rss_mb":141,"peak_rss_mb":141,"model":"gemma-4-E2B-it.litertlm","backend":"GPU","mtp":true,"constrained":false,"max_tokens":4096,"soc":"MT6993","device":"CPH2797","type":"config"}
+{"init_s":4.594527616,"type":"engine"}
+{"id":"copy-00","kind":"copy","text":"9343.6, 2026-02-03, 78844358, 17:05, 09-4661-5582","calls":[],"in_tokens":89,"out_tokens":50,"decode_tps":24.109354911121113,"sec":2.734565376,"type":"case"}
+{"id":"copy-01","kind":"copy","text":"5485.3, 2026-05-04, 89724238, 13:50, 05-7552-4736","calls":[],"in_tokens":89,"out_tokens":50,"decode_tps":23.421719382348947,"sec":2.271934464,"type":"case"}
+{"id":"copy-02","kind":"copy","text":"8165.2, 2026-09-13, 16097179, 14:50, 04-7764-6461","calls":[],"in_tokens":89,"out_tokens":50,"decode_tps":27.812650143810536,"sec":1.943295872,"type":"case"}
+{"id":"copy-03","kind":"copy","text":"6026.9, 2026-08-06, 9789488, 21:40, 03-8924-6742","calls":[],"in_tokens":88,"out_tokens":49,"decode_tps":26.310379765696812,"sec":2.008970368,"type":"case"}
+{"id":"copy-04","kind":"copy","text":"6972.9, 2026-01-23, 33204146, 14:40, 06-3207-4962","calls":[],"in_tokens":89,"out_tokens":50,"decode_tps":23.61708192928207,"sec":2.262961152,"type":"case"}
+{"id":"copy-05","kind":"copy","text":"4290.2, 2026-06-07, 93657888, 22:45, 06-6463-9480","calls":[],"in_tokens":89,"out_tokens":50,"decode_tps":24.27197888659392,"sec":2.22187904,"type":"case"}
+{"id":"copy-06","kind":"copy","text":"1309.8, 2026-09-07, 5425012, 21:45, 04-1860-5414","calls":[],"in_tokens":88,"out_tokens":49,"decode_tps":23.468970932102767,"sec":2.246143872,"type":"case"}
+{"id":"copy-07","kind":"copy","text":"3474.8, 2026-07-13, 21242296, 17:35, 09-5320-9178","calls":[],"in_tokens":89,"out_tokens":50,"decode_tps":23.402261342915068,"sec":2.295703552,"type":"case"}
+{"id":"copy-08","kind":"copy","text":"2314.6, 2026-05-13, 8534172, 10:35, 04-2655-1582","calls":[],"in_tokens":88,"out_tokens":49,"decode_tps":27.687127735831766,"sec":1.923883776,"type":"case"}
+{"id":"copy-09","kind":"copy","text":"5926.7, 2026-02-26, 20016970, 13:30, 09-5516-3148","calls":[],"in_tokens":89,"out_tokens":50,"decode_tps":23.436035716488433,"sec":2.297267328,"type":"case"}
+{"id":"tool-00","kind":"tool","text":"","calls":[{"name":"set_timer","args":{"minutes":50}}],"in_tokens":361,"out_tokens":14,"decode_tps":20.729751699744874,"sec":2.21136192,"type":"case"}
+{"id":"tool-01","kind":"tool","text":"","calls":[{"name":"search_notes","args":{"query":"確定申告"}}],"in_tokens":363,"out_tokens":17,"decode_tps":24.731931467713157,"sec":1.20505408,"type":"case"}
+{"id":"tool-02","kind":"tool","text":"","calls":[{"name":"record_expense","args":{"amount":29656,"date":"2026-04-11","item":"電球"}}],"in_tokens":379,"out_tokens":39,"decode_tps":22.503758473876807,"sec":2.184850432,"type":"case"}
+{"id":"tool-03","kind":"tool","text":"","calls":[{"name":"add_event","args":{"date":"2026-01-06","end":"22:45","start":"19:45","title":"打ち合わせ"}}],"in_tokens":386,"out_tokens":51,"decode_tps":23.87497807621621,"sec":2.725448192,"type":"case"}
+{"id":"tool-04","kind":"tool","text":"","calls":[{"name":"set_timer","args":{"minutes":127}}],"in_tokens":362,"out_tokens":15,"decode_tps":20.931990923263566,"sec":1.131479168,"type":"case"}
+{"id":"tool-05","kind":"tool","text":"","calls":[{"name":"search_notes","args":{"query":"証明写真"}}],"in_tokens":362,"out_tokens":16,"decode_tps":21.46094802793632,"sec":1.177057664,"type":"case"}
+{"id":"tool-06","kind":"tool","text":"","calls":[{"name":"record_expense","args":{"amount":10906,"date":"2026-04-12","item":"洗剤"}}],"in_tokens":379,"out_tokens":39,"decode_tps":23.737008090312468,"sec":2.083565952,"type":"case"}
+{"id":"tool-07","kind":"tool","text":"","calls":[{"name":"add_event","args":{"date":"2026-02-10","end":"15:30","start":"13:15","title":"歯医者"}}],"in_tokens":387,"out_tokens":52,"decode_tps":22.62787212447786,"sec":2.82977216,"type":"case"}
+{"id":"tool-08","kind":"tool","text":"","calls":[{"name":"set_timer","args":{"minutes":130}}],"in_tokens":362,"out_tokens":15,"decode_tps":20.295767898334372,"sec":1.172925312,"type":"case"}
+{"id":"tool-09","kind":"tool","text":"","calls":[{"name":"search_notes","args":{"query":"レシピ"}}],"in_tokens":361,"out_tokens":15,"decode_tps":22.294110854261817,"sec":1.123793408,"type":"case"}
+{"id":"tool-10","kind":"tool","text":"","calls":[{"name":"record_expense","args":{"amount":19963,"date":"2026-10-18","item":"電球"}}],"in_tokens":379,"out_tokens":39,"decode_tps":23.315229555771943,"sec":2.086432768,"type":"case"}
+{"id":"tool-11","kind":"tool","text":"","calls":[{"name":"add_event","args":{"date":"2026-05-23","end":"15:30","start":"13:00","title":"歯医者"}}],"in_tokens":387,"out_tokens":52,"decode_tps":23.45398815367203,"sec":2.760183168,"type":"case"}
+{"id":"tool-12","kind":"tool","text":"","calls":[{"name":"set_timer","args":{"minutes":88}}],"in_tokens":361,"out_tokens":14,"decode_tps":20.389221143869328,"sec":1.10533248,"type":"case"}
+{"id":"tool-13","kind":"tool","text":"","calls":[{"name":"search_notes","args":{"query":"確定申告"}}],"in_tokens":363,"out_tokens":17,"decode_tps":22.701835017635,"sec":1.169257984,"type":"case"}
+{"id":"tool-14","kind":"tool","text":"","calls":[{"name":"record_expense","args":{"amount":672,"date":"2026-02-09","item":"洗剤"}}],"in_tokens":377,"out_tokens":37,"decode_tps":24.406491128216725,"sec":1.921057152,"type":"case"}
+{"id":"tool-15","kind":"tool","text":"","calls":[{"name":"add_event","args":{"date":"2026-05-07","end":"15:00","start":"12:30","title":"面談"}}],"in_tokens":386,"out_tokens":51,"decode_tps":23.548447819299223,"sec":2.715137664,"type":"case"}
+{"id":"tool-16","kind":"tool","text":"","calls":[{"name":"set_timer","args":{"minutes":62}}],"in_tokens":361,"out_tokens":14,"decode_tps":18.8767297340724,"sec":1.177147904,"type":"case"}
+{"id":"tool-17","kind":"tool","text":"","calls":[{"name":"search_notes","args":{"query":"証明写真"}}],"in_tokens":362,"out_tokens":16,"decode_tps":22.77053259911421,"sec":1.117616512,"type":"case"}
+{"id":"tool-18","kind":"tool","text":"","calls":[{"name":"record_expense","args":{"amount":10676,"date":"2026-12-20","item":"電球"}}],"in_tokens":379,"out_tokens":39,"decode_tps":25.60083774553488,"sec":1.917837184,"type":"case"}
+{"id":"tool-19","kind":"tool","text":"","calls":[{"name":"add_event","args":{"date":"2026-01-06","end":"15:15","start":"13:15","title":"面談"}}],"in_tokens":386,"out_tokens":51,"decode_tps":24.181059030702688,"sec":2.640091904,"type":"case"}
+{"battery_c":37.5,"battery_pct":100,"thermal":2,"power_save":false,"rss_mb":1293,"peak_rss_mb":2349,"type":"done"}

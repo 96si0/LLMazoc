@@ -1,0 +1,13 @@
+{"value":"Tuning(sampling=Sampling(topK=64, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=)","type":"tuning"}
+{"q":"ある店でノート3冊とペン","want":"200","got":"200円","ok":true,"out":5,"stop":"Complete","sec":9.150416128,"type":"step"}
+{"q":"14時25分に家を出て、","want":"15時24分","got":"15時34分","ok":false,"out":7,"stop":"Complete","sec":8.443463936,"type":"step"}
+{"q":"1000円で120円のパ","want":"470","got":"340円","ok":false,"out":5,"stop":"Complete","sec":8.823234176,"type":"step"}
+{"q":"5人で6時間かかる作業を","want":"10","got":"10時間","ok":true,"out":4,"stop":"Complete","sec":7.87680704,"type":"step"}
+{"q":"定価4800円の品が25","want":"3240","got":"3240円","ok":true,"out":6,"stop":"Complete","sec":8.521833984,"type":"step"}
+{"q":"兄は弟より5歳年上です。","want":"8","got":"15歳","ok":false,"out":4,"stop":"Complete","sec":8.006988032,"type":"step"}
+{"q":"時速4.8kmで25分歩","want":"2000","got":"2000メートル","ok":true,"out":6,"stop":"Complete","sec":8.311593984,"type":"step"}
+{"q":"1から50までの整数のう","want":"27","got":"30個","ok":false,"out":4,"stop":"Complete","sec":8.119456,"type":"step"}
+{"q":"3月14日が土曜日の年、","want":"日曜","got":"日曜日","ok":true,"out":3,"stop":"Complete","sec":8.227800704,"type":"step"}
+{"q":"AはBより背が高く、Cは","want":"A","got":"A","ok":true,"out":2,"stop":"Complete","sec":8.054612224,"type":"step"}
+{"ok":6,"of":10,"type":"step"}
+{"type":"done"}

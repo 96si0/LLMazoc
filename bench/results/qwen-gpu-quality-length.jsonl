@@ -1,0 +1,15 @@
+{"battery_c":32.7,"battery_pct":100,"thermal":1,"power_save":false,"rss_mb":146,"peak_rss_mb":146,"model":"Qwen3-0.6B.litertlm","backend":"GPU","mtp":false,"constrained":false,"max_tokens":4096,"soc":"MT6993","device":"CPH2797","type":"config"}
+{"init_s":2.200980864,"type":"engine"}
+{"id":"length-00","kind":"length","text":"Paris","calls":[],"in_tokens":35,"out_tokens":2,"sec":0.659998208,"type":"case"}
+{"id":"length-01","kind":"length","text":"Paris","calls":[],"in_tokens":66,"out_tokens":2,"sec":0.422624256,"type":"case"}
+{"id":"length-02","kind":"length","text":"Paris","calls":[],"in_tokens":96,"out_tokens":2,"sec":0.432462464,"type":"case"}
+{"id":"length-03","kind":"length","text":"Paris","calls":[],"in_tokens":126,"out_tokens":2,"sec":0.460579968,"type":"case"}
+{"id":"length-04","kind":"length","text":"Paris","calls":[],"in_tokens":156,"out_tokens":2,"sec":0.75092608,"type":"case"}
+{"id":"length-05","kind":"length","text":"Paris","calls":[],"in_tokens":186,"out_tokens":2,"sec":0.755744384,"type":"case"}
+{"id":"length-06","kind":"length","text":"Paris","calls":[],"in_tokens":216,"out_tokens":2,"sec":0.68219776,"type":"case"}
+{"id":"length-07","kind":"length","text":"Paris","calls":[],"in_tokens":246,"out_tokens":2,"sec":0.760227584,"type":"case"}
+{"id":"length-08","kind":"length","text":"Paris","calls":[],"in_tokens":276,"out_tokens":2,"sec":0.98976768,"type":"case"}
+{"id":"length-09","kind":"length","text":"Paris","calls":[],"in_tokens":306,"out_tokens":2,"sec":1.012377344,"type":"case"}
+{"id":"length-10","kind":"length","text":"Paris","calls":[],"in_tokens":336,"out_tokens":2,"sec":1.03861184,"type":"case"}
+{"id":"length-11","kind":"length","text":"Paris","calls":[],"in_tokens":366,"out_tokens":2,"sec":0.927540096,"type":"case"}
+{"battery_c":32.7,"battery_pct":100,"thermal":1,"power_save":false,"rss_mb":1113,"peak_rss_mb":1392,"type":"done"}

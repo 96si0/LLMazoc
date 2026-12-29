@@ -1,0 +1,11 @@
+{"step":"名前を伝える","sec":16.360134656,"end":"Completed(text=承知いたしました。山田さんですね。覚えておきます。, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"書いている途中で中断","cancel_ms":189.016448,"finished_before_cancel":false,"type":"step"}
+{"step":"中断後も続く","sec":27.668149248,"end":"Completed(text=山田, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"読んでいる途中で中断","cancel_ms":2560.601344,"finished_before_cancel":false,"type":"step"}
+{"step":"中断後も続く2","sec":27.03277504,"end":"Completed(text=山田, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"ツールの往復","sec":55.00322176,"end":"Completed(text=集合時刻は7時45分です。, truncated=false)","tools":"search_notes{\"query\":\"合宿\"}=Done","problem":"","type":"step"}
+{"step":"2件のツール","sec":68.562359808,"end":"Completed(text=合宿の予定は3月14日、集合は7時45分に駅前です。買い物は牛乳と卵です。, truncated=false)","tools":"search_notes{\"query\":\"合宿\"}=Done, search_notes{\"query\":\"買い物\"}=Done","problem":"","type":"step"}
+{"step":"書き込み直後に中断","cancel_ms":2417.438592,"finished_before_cancel":false,"type":"step"}
+{"step":"作り直した後も覚えている","sec":19.50131392,"end":"Completed(text=追加した予定の名前は歯医者で、日付は2027-01-15です。, truncated=false)","tools":"","problem":"","type":"step"}
+{"step":"予定の追加回数","count":1,"type":"step"}
+{"type":"done"}

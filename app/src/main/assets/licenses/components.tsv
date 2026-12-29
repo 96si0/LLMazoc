@@ -1,0 +1,12 @@
+組み込んだ部品	LiteRT-LM	Apache License 2.0 と、同梱する部品の各ライセンス	Google LLC。言語モデルを動かすエンジン	https://github.com/google-ai-edge/LiteRT-LM	litertlm-android.txt	com.google.ai.edge.litertlm
+組み込んだ部品	LiteRT	Apache License 2.0 と、同梱する部品の各ライセンス	Google LLC。LiteRT-LM が使う計算の部品	https://github.com/google-ai-edge/LiteRT	litert-api.txt	com.google.ai.edge.litert
+組み込んだ部品	Kotlin	Apache License 2.0	JetBrains s.r.o. と Kotlin の開発者	https://github.com/JetBrains/kotlin	apache-2.0.txt	org.jetbrains.kotlin,org.jetbrains
+組み込んだ部品	kotlinx.coroutines、kotlinx.serialization	Apache License 2.0	JetBrains s.r.o. と開発者	https://github.com/Kotlin	apache-2.0.txt	org.jetbrains.kotlinx
+組み込んだ部品	AndroidX（SQLite ほか）	Apache License 2.0。SQLite 本体は著作権を放棄したもの（パブリックドメイン）	The Android Open Source Project	https://developer.android.com/jetpack/androidx	apache-2.0.txt	androidx.
+組み込んだ部品	Gson	Apache License 2.0	Google Inc.	https://github.com/google/gson	apache-2.0.txt	com.google.code.gson
+組み込んだ部品	Guava、Error Prone annotations、J2ObjC annotations	Apache License 2.0	The Guava Authors、The Error Prone Authors、Google Inc.	https://github.com/google/guava	apache-2.0.txt	com.google.guava,com.google.errorprone,com.google.j2objc
+組み込んだ部品	JSpecify	Apache License 2.0	The JSpecify Authors	https://jspecify.dev	apache-2.0.txt	org.jspecify
+組み込んだ部品	jsoup	MIT License	Copyright (c) 2009-2026 Jonathan Hedley。Web のページを読む部品	https://jsoup.org	jsoup.txt	org.jsoup
+デザインの素材	Spectrum Tokens 15.9.1	Apache License 2.0	Copyright Adobe。色と寸法に使用	https://github.com/adobe/spectrum-design-data	apache-2.0.txt	
+デザインの素材	Spectrum CSS Workflow Icons 5.0.0	Apache License 2.0	Copyright Adobe。Android の形式に変換して使用	https://github.com/adobe/spectrum-css	apache-2.0.txt	
+デザインの素材	Source Code Pro	SIL Open Font License 1.1	Copyright 2023 Adobe。コードの書体	https://github.com/adobe-fonts/source-code-pro	source-code-pro.txt	

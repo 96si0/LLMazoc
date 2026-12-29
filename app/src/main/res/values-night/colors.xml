@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adobe Spectrum 2 の design tokens（@adobe/spectrum-tokens 15.9.1、Apache License 2.0）から作った。手で直さない -->
+<resources>
+    <color name="base">#FF111111</color> <!-- background-base-color -->
+    <color name="layer_1">#FF1B1B1B</color> <!-- background-layer-1-color -->
+    <color name="layer_2">#FF222222</color> <!-- background-layer-2-color -->
+    <color name="elevated">#FF222222</color> <!-- background-elevated-color -->
+    <color name="gray_25">#FF111111</color> <!-- gray-25 -->
+    <color name="gray_100">#FF2C2C2C</color> <!-- gray-100 -->
+    <color name="gray_200">#FF323232</color> <!-- gray-200 -->
+    <color name="gray_300">#FF393939</color> <!-- gray-300 -->
+    <color name="gray_400">#FF444444</color> <!-- gray-400 -->
+    <color name="gray_700">#FFAFAFAF</color> <!-- gray-700 -->
+    <color name="gray_800">#FFDBDBDB</color> <!-- gray-800 -->
+    <color name="gray_900">#FFF2F2F2</color> <!-- gray-900 -->
+    <color name="neutral">#FFDBDBDB</color> <!-- neutral-content-color-default -->
+    <color name="neutral_down">#FFF2F2F2</color> <!-- neutral-content-color-down -->
+    <color name="subdued">#FFAFAFAF</color> <!-- neutral-subdued-content-color-default -->
+    <color name="disabled">#FF444444</color> <!-- disabled-content-color -->
+    <color name="disabled_background">#FF2C2C2C</color> <!-- disabled-background-color -->
+    <color name="accent">#FF4069FD</color> <!-- accent-background-color-default -->
+    <color name="accent_down">#FF345BF8</color> <!-- accent-background-color-down -->
+    <color name="accent_text">#FF5681FF</color> <!-- accent-content-color-default -->
+    <color name="negative">#FFDF3422</color> <!-- negative-background-color-default -->
+    <color name="negative_down">#FFCD2E1D</color> <!-- negative-background-color-down -->
+    <color name="negative_text">#FFFC432E</color> <!-- negative-content-color-default -->
+    <color name="notice_visual">#FFE06400</color> <!-- notice-visual-color -->
+    <color name="positive_visual">#FF099D59</color> <!-- positive-visual-color -->
+    <color name="negative_visual">#FFFC432E</color> <!-- negative-visual-color -->
+    <color name="neutral_visual">#FF8A8A8A</color> <!-- neutral-visual-color -->
+    <color name="informative_visual">#FF5681FF</color> <!-- informative-visual-color -->
+    <color name="toast">#FF6D6D6D</color> <!-- neutral-subdued-background-color-default -->
+    <color name="focus">#FF4069FD</color> <!-- focus-indicator-color -->
+    <color name="menu_down">#FF323232</color> <!-- menu-item-background-color-down -->
+    <color name="popover_border">#FF444444</color> <!-- popover-border-color -->
+</resources>

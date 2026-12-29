@@ -1,0 +1,8 @@
+{"value":"Tuning(sampling=Sampling(topK=64, topP=1.0, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=)","type":"tuning"}
+{"seed":1,"sec":7.64057216,"tokens":542,"type":"case"}
+{"seed":2,"sec":8.688769024,"tokens":545,"type":"case"}
+{"seed":3,"sec":6.79714368,"tokens":539,"type":"case"}
+{"seed":4,"sec":17.30527936,"tokens":541,"type":"case"}
+{"seed":5,"sec":6.580385152,"tokens":542,"type":"case"}
+{"seed":6,"sec":6.734827776,"tokens":545,"type":"case"}
+{"type": "error", "where": "driver", "message": "timeout 60s"}

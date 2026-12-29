@@ -1,0 +1,13 @@
+{"battery_c":26.8,"battery_pct":100,"thermal":0,"power_save":false,"rss_mb":150,"peak_rss_mb":150,"mem_available_mb":7925,"model":"gemma-4-12B-it.litertlm","backend":"GPU","mtp":true,"constrained":false,"max_tokens":4096,"soc":"MT6993","device":"CPH2797","type":"config"}
+{"init_s":44.067507456,"type":"engine"}
+{"id":"copy-00","kind":"copy","text":"9343.6, 2026-02-03, 78844358, 17:05, 09-4661-5582","calls":[],"in_tokens":93,"out_tokens":50,"decode_tps":12.713879595483652,"sec":9.28921664,"type":"case"}
+{"id":"copy-01","kind":"copy","text":"5485.3, 2026-05-04, 89724238, 13:50, 05-7552-4736","calls":[],"in_tokens":93,"out_tokens":50,"decode_tps":14.359243062679782,"sec":8.55286528,"type":"case"}
+{"id":"copy-02","kind":"copy","text":"8165.2, 2026-09-13, 16097179, 14:50, 04-7764-6461","calls":[],"in_tokens":93,"out_tokens":50,"decode_tps":14.916319685226991,"sec":8.332082688,"type":"case"}
+{"id":"copy-03","kind":"copy","text":"6026.9, 2026-08-06, 9789488, 21:40, 03-8924-6742","calls":[],"in_tokens":92,"out_tokens":49,"decode_tps":12.052560166065508,"sec":11.796933376,"type":"case"}
+{"id":"copy-04","kind":"copy","text":"6972.9, 2026-01-23, 33204146, 14:40, 06-3207-4962","calls":[],"in_tokens":93,"out_tokens":50,"decode_tps":14.818860508629195,"sec":10.093205248,"type":"case"}
+{"id":"copy-05","kind":"copy","text":"4290.2, 2026-06-07, 93657888, 22:45, 06-6463-9480","calls":[],"in_tokens":93,"out_tokens":50,"decode_tps":13.751125832174132,"sec":11.3829504,"type":"case"}
+{"id":"copy-06","kind":"copy","text":"1309.8, 2026-09-07, 5425012, 21:45, 04-1860-5414","calls":[],"in_tokens":92,"out_tokens":49,"decode_tps":13.535664639895543,"sec":10.512246528,"type":"case"}
+{"id":"copy-07","kind":"copy","text":"3474.8, 2026-07-13, 21242296, 17:35, 09-5320-9178","calls":[],"in_tokens":93,"out_tokens":50,"decode_tps":13.925671476716884,"sec":9.936307456,"type":"case"}
+{"id":"copy-08","kind":"copy","text":"2314.6, 2026-05-13, 8534172, 10:35, 04-2655-1582","calls":[],"in_tokens":92,"out_tokens":49,"decode_tps":14.44987429435071,"sec":9.659386368,"type":"case"}
+{"id":"copy-09","kind":"copy","text":"5926.7, 2026-02-26, 20016970, 13:30, 09-5516-3148","calls":[],"in_tokens":93,"out_tokens":50,"decode_tps":13.145026668966619,"sec":10.147151872,"type":"case"}
+{"battery_c":27.9,"battery_pct":100,"thermal":0,"power_save":false,"rss_mb":976,"peak_rss_mb":2506,"mem_available_mb":8395,"type":"done"}

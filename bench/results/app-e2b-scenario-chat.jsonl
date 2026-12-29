@@ -1,0 +1,4 @@
+{"step":"短い会話1","sec":1.613615104,"end":"Completed(text=山田さんですね。, truncated=false)","times":"Preparing@0.0 Generating@0.0 書き始め@1.4 終了@1.6","tools":"","problem":"","type":"step"}
+{"step":"短い会話2","sec":0.384546304,"end":"Completed(text=山田さんです。, truncated=false)","times":"Preparing@0.0 Generating@0.0 書き始め@0.4 終了@0.4","tools":"","problem":"","type":"step"}
+{"step":"短い会話3","sec":0.423119104,"end":"Completed(text=東京です。, truncated=false)","times":"Preparing@0.0 Generating@0.0 書き始め@0.4 終了@0.4","tools":"","problem":"","type":"step"}
+{"type":"done"}

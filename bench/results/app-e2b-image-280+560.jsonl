@@ -1,0 +1,8 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=)","type":"tuning"}
+{"step":"読み込み","画像トークン":280,"sec":51.51857024,"avail_before":6296,"avail_mb":4490,"type":"step"}
+{"step":"図形 1","sec":2.754716288,"in":349,"tokens":365,"avail_mb":3590,"ok":true,"text":"赤い丸は3つ、青い四角は2つあります。","type":"step"}
+{"step":"図形 2","sec":0.678630528,"in":16,"tokens":390,"avail_mb":3597,"ok":true,"text":"いちばん上の段は赤です。","type":"step"}
+{"step":"レシート 1","sec":1.987504512,"in":341,"tokens":350,"avail_mb":3573,"ok":true,"text":"1,141円です。","type":"step"}
+{"step":"レシート 2","sec":1.151682304,"in":18,"tokens":395,"avail_mb":3459,"ok":true,"text":"食パンの値段は265円です。買った日付は2027年1月15日です。","type":"step"}
+{"where":"top","message":"com.mobilellm.core.ModelException$EngineBroken: 推論エンジンの異常 / com.google.ai.edge.litertlm.LiteRtLmJniException: Failed to create engine: INVALID_ARGUMENT: Requested target capacity (560) exceeds maximum available signature length (280).","type":"error"}
+{"type":"done"}

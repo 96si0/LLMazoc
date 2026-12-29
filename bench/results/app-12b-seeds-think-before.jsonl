@@ -1,0 +1,11 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=)","type":"tuning"}
+{"seed":1,"sec":39.902148096,"tokens":214,"type":"case"}
+{"seed":2,"sec":21.197369216,"tokens":176,"type":"case"}
+{"seed":3,"sec":38.850358016,"tokens":215,"type":"case"}
+{"seed":4,"sec":20.633829504,"tokens":176,"type":"case"}
+{"seed":5,"sec":39.339330816,"tokens":217,"type":"case"}
+{"seed":6,"sec":19.577652864,"tokens":166,"type":"case"}
+{"seed":7,"sec":37.831784704,"tokens":202,"type":"case"}
+{"seed":8,"sec":20.662181248,"tokens":177,"type":"case"}
+{"回数":8,"異常終了":0,"続けて話せた":8,"type":"step"}
+{"type":"done"}

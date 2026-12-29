@@ -1,0 +1,14 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=8192, mtp=true, instructions=)","type":"tuning"}
+{"step":"読み込み","sec":73.761480576,"ctx":8192,"avail_before":7999,"avail_mb":1481,"type":"step"}
+{"step":"短い依頼","sec":10.8101216,"first":8.855086976,"in":34,"tokens":55,"avail_mb":1308,"text":"承知いたしました。記録を提示してください。準備が整いましたら、質問にお答えします。","type":"step"}
+{"step":"記録 1","sec":41.81461952,"first":41.79561856,"in":1348,"tokens":1405,"avail_mb":920,"text":"はい","type":"step"}
+{"step":"記録 2","sec":44.118630528,"first":44.105857408,"in":1349,"tokens":2756,"avail_mb":852,"text":"はい","type":"step"}
+{"step":"記録 3","sec":42.910054784,"first":42.891363328,"in":1348,"tokens":4106,"avail_mb":868,"text":"はい","type":"step"}
+{"step":"記録 4","sec":43.856977024,"first":43.850915968,"in":1347,"tokens":5455,"avail_mb":1053,"text":"はい","type":"step"}
+{"step":"質問 1","sec":9.194002816,"first":8.553925248,"in":19,"tokens":5481,"avail_mb":1025,"text":"4827です。","ok":true,"type":"step"}
+{"step":"質問 2","sec":10.03348224,"first":9.636558848,"in":17,"tokens":5504,"avail_mb":1036,"text":"すずらんです。","ok":true,"type":"step"}
+{"step":"質問 3","sec":11.729062912,"first":10.894481024,"in":23,"tokens":5536,"avail_mb":1019,"text":"木曜の18時です。","ok":true,"type":"step"}
+{"step":"質問 4","sec":10.91858112,"first":10.493828736,"in":16,"tokens":5559,"avail_mb":968,"text":"青い灯台です。","ok":true,"type":"step"}
+{"step":"半分で作り直し","sec":106.852371328,"avail_mb":1230,"type":"step"}
+{"step":"作り直しの後","sec":10.812645376,"first":10.30561856,"in":19,"tokens":2773,"avail_mb":1019,"text":"4827です。","ok":true,"type":"step"}
+{"type":"done"}

@@ -1,0 +1,7 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=, deep=false, reviews=2, web=false)","type":"tuning"}
+{"step":"deep","q":"1から100までの整数のうち、各位の数字の和が7","sec":69.916563456,"ok":true,"最初":true,"end":"Completed","見直し":1,"考えた字数":3714,"tools":"","answers":"8","avail_mb":5130,"type":"step"}
+{"step":"deep","q":"3人兄弟の年齢の合計は44歳です。長男は次男より","sec":68.72318144,"ok":true,"最初":true,"end":"Completed","見直し":1,"考えた字数":3616,"tools":"","answers":"10","avail_mb":5157,"type":"step"}
+{"step":"deep","q":"6%の食塩水200gと16%の食塩水300gを混","sec":53.045685504,"ok":true,"最初":true,"end":"Completed","見直し":1,"考えた字数":3188,"tools":"","answers":"10%","avail_mb":5086,"type":"step"}
+{"step":"deep","q":"赤玉5個、白玉4個、青玉3個が入った袋から同時に","sec":58.454765568,"ok":true,"最初":true,"end":"Completed","見直し":1,"考えた字数":3565,"tools":"","answers":"19/66","avail_mb":5082,"type":"step"}
+{"step":"deep","q":"1、1、2、3、5と、前の2つの数を足して続く数","sec":53.672701184,"ok":true,"最初":true,"end":"Completed","見直し":1,"考えた字数":2687,"tools":"","answers":"610","avail_mb":5031,"type":"step"}
+{"type":"done"}

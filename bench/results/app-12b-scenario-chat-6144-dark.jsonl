@@ -1,0 +1,5 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=256, outputTokens=1024, contextTokens=6144, mtp=true, instructions=, deep=false, reviews=2, web=false, memory=false)","type":"tuning"}
+{"step":"短い会話1","sec":29.100093056,"end":"Completed(text=山田さん、こんにちは。何かお手伝いできることはありますか。, truncated=false)","times":"Preparing@0.0 Generating@0.3 書き始め@21.1 終了@29.1","tools":"","problem":"","type":"step"}
+{"step":"短い会話2","sec":33.493049216,"end":"Completed(text=山田さんです。, truncated=false)","times":"Preparing@0.0 Generating@0.0 書き始め@22.0 終了@33.5","tools":"","problem":"","type":"step"}
+{"step":"短い会話3","sec":26.582295808,"end":"Completed(text=日本の首都は東京です。, truncated=false)","times":"Preparing@0.0 Generating@0.0 書き始め@17.2 終了@26.6","tools":"","problem":"","type":"step"}
+{"type":"done"}
