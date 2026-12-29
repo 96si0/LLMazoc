@@ -17,6 +17,8 @@ import com.mobilellm.core.Memory
 import com.mobilellm.core.MemoryTool
 import com.mobilellm.core.Compute
 import com.mobilellm.core.Contexts
+import com.mobilellm.core.EngineKind
+import com.mobilellm.core.Engines
 import com.mobilellm.core.FileTool
 import com.mobilellm.core.InitialTools
 import com.mobilellm.core.LoadLevel
@@ -32,6 +34,7 @@ import com.mobilellm.data.Library
 import com.mobilellm.data.Db
 import com.mobilellm.data.Notes
 import com.mobilellm.engine.LiteRtBackend
+import com.mobilellm.engine.LlamaCppBackend
 import com.mobilellm.models.FileStatus
 import com.mobilellm.models.Hub
 import com.mobilellm.models.ModelEntry
@@ -74,7 +77,10 @@ class HarnessApp : Application() {
     /** 端末のメモリ全体。 */
     val memory by lazy { ActivityManager.MemoryInfo().also { getSystemService(ActivityManager::class.java).getMemoryInfo(it) }.totalMem }
     val downloads by lazy { Downloads(this) }
-    val models by lazy { ModelManager(LiteRtBackend(File(cacheDir, "litertlm"), ::findModel), { tuning.apply(it).copy(vision = it.compute == Compute.Gpu && it.seesImages) }) }
+    val models by lazy { ModelManager(Engines(mapOf(
+        EngineKind.LiteRt to LiteRtBackend(File(cacheDir, "litertlm"), ::findModel),
+        EngineKind.LlamaCpp to LlamaCppBackend(File(applicationInfo.nativeLibraryDir), File(cacheDir, "llama"), ::findModel),
+    )), { tuning.apply(it).copy(vision = it.compute == Compute.Gpu && it.seesImages) }) }
 
     private val db by lazy { Db(getDatabasePath("harness.db").apply { parentFile?.mkdirs() }.path) }
     val store by lazy { ChatStore(db) }

@@ -88,7 +88,6 @@ class ImportTest {
     }
 
     @Test fun 使えないファイルは理由を付けて断る() {
-        assertTrue("GGUF" in refused("GGUF....".toByteArray()))
         assertTrue("zip" in refused("PK\u0003\u0004....".toByteArray()))
         assertTrue(".litertlm" in refused(ByteArray(0)))
         assertTrue("ブラウザー" in refused(Fake.file("tf_lite_artisan_text_decoder" to "gpu_artisan")))

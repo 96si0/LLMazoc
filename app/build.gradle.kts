@@ -20,6 +20,8 @@ android {
         versionName = "0.1"
         ndk { abiFilters += "arm64-v8a" }
     }
+    // llama.cpp の実行ファイルは、端末に取り出して置かないと起動できない
+    packaging { jniLibs { useLegacyPackaging = true } }
     // 端末での確認には、計測アプリと同じ問題を使う
     sourceSets["debug"].assets.srcDir("../bench/app/src/main/assets")
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }

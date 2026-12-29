@@ -8,6 +8,7 @@
 |---|---|---|
 | [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) | Apache License 2.0 と、同梱する部品の各ライセンス | Google LLC。言語モデルを動かすエンジン |
 | [LiteRT](https://github.com/google-ai-edge/LiteRT) | Apache License 2.0 と、同梱する部品の各ライセンス | Google LLC。LiteRT-LM が使う計算の部品 |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) b13792 | MIT License と、同梱する部品の各ライセンス | Copyright (c) 2023-2026 The ggml authors。GGUF 形式のモデルを動かすエンジン。全文は app/src/main/assets/licenses/llama.cpp.txt |
 | [Kotlin](https://github.com/JetBrains/kotlin) | Apache License 2.0 | JetBrains s.r.o. と Kotlin の開発者 |
 | [kotlinx.coroutines、kotlinx.serialization](https://github.com/Kotlin) | Apache License 2.0 | JetBrains s.r.o. と開発者 |
 | [AndroidX（SQLite ほか）](https://developer.android.com/jetpack/androidx) | Apache License 2.0。SQLite 本体は著作権を放棄したもの（パブリックドメイン） | The Android Open Source Project |

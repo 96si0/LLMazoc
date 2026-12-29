@@ -14,6 +14,14 @@ import kotlinx.serialization.json.JsonObject
 
 enum class Compute { Gpu, Cpu }
 
+/** 推論エンジン。ファイルの形式で決まる。 */
+enum class EngineKind(val label: String, val extension: String) {
+    LiteRt("LiteRT-LM", ".litertlm"),
+    LlamaCpp("llama.cpp", ".gguf");
+
+    companion object { fun of(name: String) = entries.firstOrNull { name.endsWith(it.extension, ignoreCase = true) } }
+}
+
 data class ModelSpec(
     val id: String,
     val label: String,
@@ -40,6 +48,7 @@ data class ModelSpec(
     val cpuFallback: Boolean = false,
     /** 動かないと分かっている文脈長。選ばれていたら、1つ下の段にする。 */
     val brokenContexts: Set<Int> = emptySet(),
+    val engine: EngineKind = EngineKind.LiteRt,
 ) {
     /** [asked] を超えない範囲で、このモデルが使える文脈長。 */
     fun context(asked: Int): Int {
@@ -92,6 +101,11 @@ sealed interface SeedMessage {
 interface ModelBackend {
     /** 途中では取り消せない。読み込めなければ例外を投げ、使いかけの資源は残さない。 */
     suspend fun load(spec: ModelSpec): LoadedModel
+}
+
+/** モデルに合った推論エンジンを選ぶ。 */
+class Engines(private val all: Map<EngineKind, ModelBackend>) : ModelBackend {
+    override suspend fun load(spec: ModelSpec) = checkNotNull(all[spec.engine]) { "${spec.engine.label} が入っていない" }.load(spec)
 }
 
 interface LoadedModel {

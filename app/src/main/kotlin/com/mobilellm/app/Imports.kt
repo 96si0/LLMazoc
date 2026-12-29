@@ -10,8 +10,10 @@ import android.content.pm.ServiceInfo
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.OpenableColumns
+import com.mobilellm.core.EngineKind
 import com.mobilellm.models.DownloadException
 import com.mobilellm.models.Fit
+import com.mobilellm.models.GgufFile
 import com.mobilellm.models.ModelEntry
 import com.mobilellm.models.ModelRegistry
 import com.mobilellm.models.Progress
@@ -98,7 +100,7 @@ class Imports(private val app: HarnessApp) {
                 while (c.moveToNext()) {
                     val name = c.getString(1) ?: continue
                     if (c.getString(3) == DocumentsContract.Document.MIME_TYPE_DIR) folders += c.getString(0)
-                    else if (name.endsWith(".litertlm", ignoreCase = true)) found += Local(DocumentsContract.buildDocumentUriUsingTree(tree, c.getString(0)), name, c.getLong(2))
+                    else if (name.endsWith(EngineKind.LiteRt.extension, ignoreCase = true) || GgufFile.standsAlone(name)) found += Local(DocumentsContract.buildDocumentUriUsingTree(tree, c.getString(0)), name, c.getLong(2))
                 }
             }
         }

@@ -1,5 +1,6 @@
 package com.mobilellm.models
 
+import com.mobilellm.core.EngineKind
 import java.nio.BufferUnderflowException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -7,7 +8,7 @@ import java.nio.ByteOrder
 /** このアプリでは使えないファイル。[message] は、そのまま利用者に見せる。 */
 class UnusableModel(override val message: String) : Exception(message)
 
-/** `.litertlm` の先頭から分かること。 */
+/** モデルのファイルの先頭から分かること。 */
 data class ModelInfo(
     /** 決まっていなければ null。 */
     val maxTokens: Int?,
@@ -21,6 +22,7 @@ data class ModelInfo(
     val gemma4: Boolean,
     /** 配布元が決めた Top-k。 */
     val topK: Int?,
+    val engine: EngineKind = EngineKind.LiteRt,
 )
 
 /**
@@ -39,9 +41,8 @@ object LiteRtFile {
     fun read(head: ByteArray): ModelInfo {
         val start = head.decodeToString(0, minOf(8, head.size))
         if (start != "LITERTLM") throw UnusableModel(when {
-            start.startsWith("GGUF") -> "GGUF 形式のファイルです。このアプリで使えるのは、LiteRT-LM 形式（.litertlm）だけです。"
-            start.startsWith("PK") -> "zip 形式のファイルです（.task など）。このアプリで使えるのは、LiteRT-LM 形式（.litertlm）だけです。"
-            else -> "LiteRT-LM 形式（.litertlm）のファイルではありません。"
+            start.startsWith("PK") -> "zip 形式のファイルです（.task など）。このアプリで使えるのは、.litertlm と .gguf です。"
+            else -> "このアプリで使える形式（.litertlm か .gguf）のファイルではありません。"
         })
         return try { parse(head) } catch (e: IndexOutOfBoundsException) { throw broken() } catch (e: BufferUnderflowException) { throw broken() } catch (e: IllegalArgumentException) { throw broken() }
     }

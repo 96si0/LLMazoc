@@ -1,0 +1,4 @@
+{"value":"Tuning(sampling=Sampling(topK=null, topP=0.95, temperature=1.0, seed=null), thinkingTokens=0, outputTokens=512, contextTokens=4096, mtp=true, instructions=, deep=false, reviews=2, web=false, memory=false)","type":"tuning"}
+{"step":"ツールの往復","sec":4.924245888,"end":"Completed(text=集合時刻は7:45です。, truncated=false)","times":"Preparing@0.0 Generating@0.0 Checking@3.6 RunningTool(@3.6 Generating@3.6 書き始め@4.2 終了@4.9","tools":"search_notes{\"query\":\"合宿\"}=Done","problem":"","type":"step"}
+{"step":"2件のツール","sec":7.011064576,"end":"Completed(text=合宿のメモは「合宿の予定: 3月14日 集合 7:45 駅前」です。\n買い物のメモは「買い物: 牛乳と卵」です。, truncated=false)","times":"Preparing@0.0 Generating@0.0 Checking@2.6 RunningTool(@2.6 Checking@2.6 RunningTool(@2.6 Generating@2.6 書き始め@4.0 終了@7.0","tools":"search_notes{\"query\":\"合宿\"}=Done, search_notes{\"query\":\"買い物\"}=Done","problem":"","type":"step"}
+{"type":"done"}

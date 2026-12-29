@@ -1,6 +1,6 @@
 # LLMazoc
 
-言語モデルを Android 端末の中だけで動かす、ツールを使えるアシスタントです。推論には [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) を使い、公式の Gemma 4 12B と E2B を切り替えて動かします。
+言語モデルを Android 端末の中だけで動かす、ツールを使えるアシスタントです。推論には [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) を使い、公式の Gemma 4 12B と E2B を切り替えて動かします。GGUF 形式のモデルは [llama.cpp](https://github.com/ggml-org/llama.cpp) で動かします。
 
 会話、メモ、添付は端末の中だけに保存します。通信するのは、モデルを探して取得するときと、「Web」を入れて調べものをするときだけです。
 
@@ -11,7 +11,7 @@
 - じっくり: 考えてから答え、その答えを自分で見直します
 - 添付: 画像、PDF、テキスト
 - Web: 8つの検索サービスから選べます。キーが要るものは、自分のキーを入れて使います
-- モデルの取り込み: Hugging Face から探すか、端末にある `.litertlm` を選びます
+- モデルの取り込み: Hugging Face から探すか、端末にある `.litertlm` か `.gguf` を選びます。形式に合わせて推論エンジンが切り替わります。`.gguf` は CPU で動き、画像は読めません
 - バックグラウンド: 画面を消しても返答を続けます。常駐を選ぶと、通知から話しかけられます
 - 返答の設定: temperature、top_p、top_k、thinking_budget、context_length など
 
@@ -29,10 +29,12 @@ JDK 17 以降と Android SDK（API 35）が必要です。`local.properties` に
 ./gradlew :app:assembleDebug
 ```
 
+最初のビルドでは、llama.cpp のビルド済みの部品（89MB）を GitHub から取得し、SHA-256 を照合します。
+
 テストは PC 上で動きます。
 
 ```
-./gradlew :core:test :data:test :models:test :web:test checkNoNetwork
+./gradlew :core:test :data:test :models:test :web:test :engine:testDebugUnitTest checkNoNetwork
 ```
 
 できた APK を入れて開き、「モデル」の画面からモデルを取得すると使えます。
@@ -43,7 +45,7 @@ JDK 17 以降と Android SDK（API 35）が必要です。`local.properties` に
 |---|---|
 | `app` | 画面、サービス、部品の組み立て |
 | `core` | エージェントのループ、文脈の管理、ツールの検査。Android に依存しません |
-| `engine` | LiteRT-LM による推論 |
+| `engine` | LiteRT-LM と llama.cpp による推論 |
 | `tools` | メモ、タイマー、カレンダー |
 | `data` | SQLite への保存と検索 |
 | `models` | モデルの検索、見分け、ダウンロード、照合 |

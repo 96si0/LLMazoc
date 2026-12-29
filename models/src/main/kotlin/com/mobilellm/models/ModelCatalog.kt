@@ -1,6 +1,7 @@
 package com.mobilellm.models
 
 import com.mobilellm.core.Compute
+import com.mobilellm.core.EngineKind
 import com.mobilellm.core.Limits
 import com.mobilellm.core.ModelSpec
 import com.mobilellm.core.Models
@@ -101,7 +102,7 @@ class ModelRegistry(private val file: File) {
         put("label", e.spec.label); put("compute", e.spec.compute.name); put("useTools", e.spec.tools)
         put("repo", e.repo); put("revision", e.revision); put("bytes", e.bytes); put("sha256", e.sha256); put("license", e.license); put("path", e.path)
         put("info", buildJsonObject {
-            put("maxTokens", i.maxTokens ?: 0); put("gpu", i.gpu); put("cpu", i.cpu); put("images", i.images); put("mtp", i.mtp); put("thinking", i.thinking); put("tools", i.tools); put("gemma4", i.gemma4); put("topK", i.topK ?: 0)
+            put("maxTokens", i.maxTokens ?: 0); put("gpu", i.gpu); put("cpu", i.cpu); put("images", i.images); put("mtp", i.mtp); put("thinking", i.thinking); put("tools", i.tools); put("gemma4", i.gemma4); put("topK", i.topK ?: 0); put("engine", i.engine.name)
         })
     }
 
@@ -110,7 +111,9 @@ class ModelRegistry(private val file: File) {
         val n = o.getValue("info").jsonObject
         fun b(k: String) = n.getValue(k).jsonPrimitive.boolean
         fun i(k: String) = n.getValue(k).jsonPrimitive.int.takeIf { it > 0 }
-        val info = ModelInfo(i("maxTokens"), b("gpu"), b("cpu"), b("images"), b("mtp"), b("thinking"), b("tools"), b("gemma4"), i("topK"))
+        val info = ModelInfo(i("maxTokens"), b("gpu"), b("cpu"), b("images"), b("mtp"), b("thinking"), b("tools"), b("gemma4"), i("topK"),
+            // llama.cpp に対応する前に加えたものには、書いていない
+            n["engine"]?.let { EngineKind.valueOf(it.jsonPrimitive.content) } ?: EngineKind.LiteRt)
         val bytes = o.getValue("bytes").jsonPrimitive.long
         return ModelEntry(spec(OwnSettings(s("label"), Compute.valueOf(s("compute")), o.getValue("useTools").jsonPrimitive.boolean), s("sha256"), bytes, info),
             s("repo"), s("revision"), bytes, s("sha256"), s("license"), s("path"), true, info)
@@ -125,7 +128,9 @@ class ModelRegistry(private val file: File) {
         const val MAX_LABEL = 28
 
         /** 新しく加えるモデル。[name] はもとのファイル名。使えないものは [UnusableModel] で断る。 */
-        fun entry(name: String, bytes: Long, sha256: String, info: ModelInfo, repo: String = "", revision: String = "", license: String = "", path: String = name): ModelEntry {
+        fun entry(name: String, bytes: Long, sha256: String, found: ModelInfo, repo: String = "", revision: String = "", license: String = "", path: String = name): ModelEntry {
+            // E2B は、どの配布元のものでも、選び方がぶれないよう1から始める
+            val info = if (Regex("(?i)gemma-?4.*e2b").containsMatchIn(name)) found.copy(topK = 1) else found
             if ((info.maxTokens ?: SHORTEST) < SHORTEST) throw UnusableModel("一度に扱える長さが ${info.maxTokens}トークンしかなく、会話に足りません（${SHORTEST}以上が必要です）。")
             val settings = OwnSettings(label(name), if (info.gpu) Compute.Gpu else Compute.Cpu, usesTools(info))
             return ModelEntry(spec(settings, sha256, bytes, info), repo, revision, bytes, sha256, license, path, true, info)
@@ -135,7 +140,7 @@ class ModelRegistry(private val file: File) {
 
         /** 一覧や見出しに収まる長さの名前。 */
         fun label(name: String): String {
-            val n = name.substringAfterLast('/').removeSuffix(".litertlm")
+            val n = name.substringAfterLast('/').let { f -> EngineKind.of(f)?.let { f.dropLast(it.extension.length) } ?: f }
             return n.replace(Regex("(?i)[-_.](it|instruct|litert|lm|litertlm|multi-prefill-seq|dynamic|ekv\\d+|afp32)(?=[-_.]|$)"), "").ifEmpty { n }.take(MAX_LABEL).trimEnd('-', '_', '.')
         }
 
@@ -144,11 +149,11 @@ class ModelRegistry(private val file: File) {
             val key = "own-" + sha256.take(16)
             val max = info.maxTokens ?: if (info.gemma4) 8192 else 4096
             return ModelSpec(
-                key, s.label, "$key.litertlm", s.compute, info.mtp && gpu, if (bytes > 3_000_000_000 || !gpu) Limits.Gemma12B else Limits.GemmaE2B,
+                key, s.label, key + info.engine.extension, s.compute, info.mtp && gpu, if (bytes > 3_000_000_000 || !gpu) Limits.Gemma12B else Limits.GemmaE2B,
                 contextTokens = minOf(max, 4096), maxContextTokens = minOf(max, if (gpu) 8192 else 4096),
                 topK = info.topK?.coerceAtMost(com.mobilellm.core.Sampling.MAX_TOP_K) ?: com.mobilellm.core.Sampling.RECOMMENDED_TOP_K,
                 imageTokens = if (info.gemma4) com.mobilellm.core.IMAGE_TOKENS else 0, seesImages = info.images, tools = s.tools, thinking = info.thinking,
-                cpuFallback = gpu && info.cpu && bytes < 4_000_000_000,
+                cpuFallback = gpu && info.cpu && bytes < 4_000_000_000, engine = info.engine,
             )
         }
     }

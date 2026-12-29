@@ -169,8 +169,8 @@ class ModelStore(
 
     /** 端末のファイルを写す。先に先頭を読み、使えないものは写さずに断る。[bytes] が分からなければ 0 以下を渡す。 */
     suspend fun receive(source: InputStream, bytes: Long, onProgress: (Progress) -> Unit = {}): Incoming = withContext(Dispatchers.IO) {
-        val head = source.readNBytes(LiteRtFile.HEAD)
-        val info = LiteRtFile.read(head)
+        var head = source.readNBytes(LiteRtFile.HEAD)
+        val info = if (GgufFile.looksLike(head)) { head += source.readNBytes(GgufFile.HEAD - head.size); GgufFile.read(head.inputStream()) } else LiteRtFile.read(head)
         if (!dir.isDirectory && !dir.mkdirs()) throw IOException("保存先を作れませんでした")
         tidy()
         freeBytes().let { if (it < bytes + MARGIN) throw DownloadException.NoSpace(bytes + MARGIN, it) }

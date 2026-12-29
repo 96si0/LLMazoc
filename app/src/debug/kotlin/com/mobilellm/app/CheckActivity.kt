@@ -37,7 +37,12 @@ class CheckActivity : Activity() {
         setShowWhenLocked(true); setTurnScreenOn(true)
         setContentView(TextView(this).apply { text = "端末での確認を実行中"; setPadding(60, 200, 60, 60) })
         out = File(getExternalFilesDir("results"), "${intent.getStringExtra("tag")}.jsonl").apply { delete() }
-        val spec = if (intent.getStringExtra("model") == "12b") Models.Gemma12B else Models.GemmaE2B
+        val spec = when (intent.getStringExtra("model")) {
+            "12b" -> Models.Gemma12B
+            // 計測で転送したファイルを使う
+            "gguf" -> ModelSpec("check-gguf", "GGUF", "gemma-4-E2B-it-Q4_0.gguf", Compute.Cpu, false, Limits.Gemma12B, topK = 1, seesImages = false, engine = EngineKind.LlamaCpp)
+            else -> Models.GemmaE2B
+        }
         if (intent.getStringExtra("mode") == "chat") { CoroutineScope(Dispatchers.Main).launch { chat(spec, intent.getStringExtra("steps")!!.split(",")) }; return }
         CoroutineScope(Dispatchers.Default).launch { app.chat.occupy { withContext(Dispatchers.Default) { check(spec) } } }
     }

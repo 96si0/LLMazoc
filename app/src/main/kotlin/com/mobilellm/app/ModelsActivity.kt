@@ -37,8 +37,8 @@ class ModelsActivity : RowsActivity() {
 
     private fun add() = tray("モデルを加える", listOf(
         Item("Hugging Face から探す", R.drawable.ic_download, "名前で探すか、ページの URL を貼り付けます") { go(HubActivity::class.java) },
-        Item("端末のファイルを選ぶ", R.drawable.ic_file, "取得済みの .litertlm を取り込みます") { ask(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), FILE) },
-        Item("フォルダーから探す", R.drawable.ic_folder, "選んだフォルダーの中の .litertlm を一覧にします") { ask(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), FOLDER) }))
+        Item("端末のファイルを選ぶ", R.drawable.ic_file, "取得済みの .litertlm か .gguf を取り込みます") { ask(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), FILE) },
+        Item("フォルダーから探す", R.drawable.ic_folder, "選んだフォルダーの中の .litertlm と .gguf を一覧にします") { ask(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), FOLDER) }))
 
     @Suppress("DEPRECATION")
     private fun ask(intent: Intent, code: Int) { try { startActivityForResult(intent, code) } catch (e: ActivityNotFoundException) { toast("ファイルを選ぶ画面を開けませんでした。", Tone.Negative) } }
@@ -50,7 +50,7 @@ class ModelsActivity : RowsActivity() {
             if (requestCode == FILE) return@launch confirmImport(app.imports.look(uri))
             val all = runCatching { app.imports.search(uri) }.getOrElse { return@launch toast("このフォルダーは読めませんでした。", Tone.Negative) }
             when (all.size) {
-                0 -> dialog("見つかりませんでした", "選んだフォルダーに、LiteRT-LM 形式（.litertlm）のファイルはありません。GGUF などの形式は使えません。", no = "閉じる")
+                0 -> dialog("見つかりませんでした", "選んだフォルダーに、使える形式（.litertlm か .gguf）のファイルはありません。いくつかに分けられた .gguf は使えません。", no = "閉じる")
                 1 -> confirmImport(all[0])
                 else -> pick("取り込むファイル", all.map { "${it.name}（${bytesText(it.bytes)}）" }) { confirmImport(all[it]) }
             }

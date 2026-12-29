@@ -1,6 +1,7 @@
 package com.mobilellm.models
 
 import com.sun.net.httpserver.HttpServer
+import com.mobilellm.core.EngineKind
 import java.net.HttpURLConnection
 import java.net.InetSocketAddress
 import java.net.URI
@@ -26,8 +27,8 @@ class HubTest {
             val out = when {
                 code != 200 -> ByteArray(0)
                 p == "/api/models" -> """[{"id":"a/b","downloads":12,"gated":false,"tags":["license:mit"]},{"id":"c/d","gated":"auto"},{"no":1}]""".toByteArray()
-                p.startsWith("/api/models/") -> """{"id":"a/b","sha":"$commit","gated":"manual","cardData":{"license":"gemma"},"siblings":[
-                    {"rfilename":"README.md","size":3},{"rfilename":"x/m 1.litertlm","size":${body.size},"lfs":{"sha256":"$sha"}},{"rfilename":"n.litertlm","size":5},{"rfilename":"q.gguf","size":9,"lfs":{"sha256":"$sha"}}]}""".toByteArray()
+                p.startsWith("/api/models/") -> """{"id":"a/b","sha":"$commit","gated":"manual","cardData":{"license":"gemma"},"gguf":{"architecture":"qwen3","context_length":40960,"chat_template":"{{ tools }}"},"siblings":[
+                    {"rfilename":"README.md","size":3},{"rfilename":"x/m 1.litertlm","size":${body.size},"lfs":{"sha256":"$sha"}},{"rfilename":"n.litertlm","size":5},{"rfilename":"mmproj-q.gguf","size":9,"lfs":{"sha256":"$sha"}},{"rfilename":"w.safetensors","size":9},{"rfilename":"q.gguf","size":9,"lfs":{"sha256":"$sha"}}]}""".toByteArray()
                 else -> body
             }
             if (p.startsWith("/a/b/resolve/")) { x.responseHeaders.add("Location", "https://cdn.hf.co/blob?x=1"); x.sendResponseHeaders(302, -1) }
@@ -49,9 +50,11 @@ class HubTest {
         assertEquals(listOf(HubRepo("a/b", 12, "mit", false), HubRepo("c/d", 0, "", true)), hub.search("gemma 4&x"))
         assertTrue("search=gemma+4%26x&" in seen.last().first)
         val l = hub.list("a/b")
-        assertTrue(l.gated); assertEquals(listOf(".gguf"), l.others)
-        assertEquals(listOf(HubFile("a/b", commit, "x/m 1.litertlm", body.size.toLong(), sha, "gemma")), l.files, "照合できる値のないファイルは載せない")
-        val e = hub.inspect(l.files.single())
+        assertTrue(l.gated); assertEquals(listOf(".safetensors"), l.others)
+        assertEquals(listOf(HubFile("a/b", commit, "x/m 1.litertlm", body.size.toLong(), sha, "gemma"), HubFile("a/b", commit, "q.gguf", 9, sha, "gemma", GgufMeta("qwen3", 40960, "{{ tools }}"))), l.files, "照合できる値のないファイルは載せない")
+        val before = seen.size; val q = hub.inspect(l.files[1])
+        assertEquals(before, seen.size, "GGUF は一覧の説明で判断する"); assertEquals(EngineKind.LlamaCpp, q.spec.engine); assertTrue(q.spec.tools && !q.spec.thinking)
+        val e = hub.inspect(l.files[0])
         assertEquals("bytes=0-524287", seen.last().second)
         assertTrue(seen[seen.size - 2].first.endsWith("/a/b/resolve/$commit/x/m%201.litertlm"))
         assertEquals(e.url, "https://huggingface.co/a/b/resolve/$commit/x/m%201.litertlm"); assertEquals("gemma", e.license)

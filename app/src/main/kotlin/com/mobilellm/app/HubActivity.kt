@@ -9,6 +9,7 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.LinearLayout
+import com.mobilellm.core.EngineKind
 import com.mobilellm.models.DownloadException
 import com.mobilellm.models.Fit
 import com.mobilellm.models.Hub
@@ -32,6 +33,7 @@ class HubActivity : RowsActivity() {
     /** 調べている間や、うまくいかなかったときに見せる文。 */
     private var said: Pair<String, Tone>? = null
     private var found: List<HubRepo>? = null
+    private var engine = EngineKind.LiteRt
     private var listing: HubListing? = null
 
     /** ファイルごとに、加えられる形か、使えない理由。まだ調べていなければ入っていない。 */
@@ -44,14 +46,14 @@ class HubActivity : RowsActivity() {
             isSingleLine = true; imeOptions = EditorInfo.IME_ACTION_SEARCH; setCompoundDrawablesRelative(icon(R.drawable.ic_search), null, null, null); compoundDrawablePadding = dp(10)
             setOnEditorActionListener { _, _, _ -> look(); true }
         }
-        addView(words); addView(flow(button("探す", Kind.Accent, R.drawable.ic_search, small = true) { look() }))
+        addView(words); addView(flow(button("LiteRT-LM 形式を探す", Kind.Accent, R.drawable.ic_search, small = true) { engine = EngineKind.LiteRt; look() }, button("GGUF 形式を探す", icon = R.drawable.ic_search, small = true) { engine = EngineKind.LlamaCpp; look() }))
     }
 
     private fun look() {
         val t = words.text.toString().trim(); if (t.isEmpty()) return
         getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(words.windowToken, 0)
         val repo = Hub.repo(t)
-        if (repo != null) open(repo) else run("探しています…") { found = app.hub.search(t); listing = null; if (found!!.isEmpty()) "見つかりませんでした。別の語で探すか、ページの URL を貼り付けてください。" to Tone.Notice else null }
+        if (repo != null) open(repo) else run("探しています…") { found = app.hub.search(t, engine); listing = null; if (found!!.isEmpty()) "見つかりませんでした。別の語で探すか、ページの URL を貼り付けてください。" to Tone.Notice else null }
     }
 
     private fun open(repo: String) = run("調べています…") {
@@ -84,14 +86,14 @@ class HubActivity : RowsActivity() {
     override fun onDestroy() { if (isFinishing) work?.cancel(); super.onDestroy() }
 
     override suspend fun rows(): List<View> = buildList {
-        if (said == null && found == null && listing == null) add(text("LiteRT-LM 形式（.litertlm）で配られているモデルを探します。探す語は Hugging Face に送られます。会話やメモは送りません。").apply { setPadding(0, 0, 0, dp(12)) })
+        if (said == null && found == null && listing == null) add(text("モデルを探します。LiteRT-LM 形式（.litertlm）は GPU で動き、速く使えます。GGUF 形式（.gguf）は種類が多い代わりに CPU で動き、画像は読めません。探す語は Hugging Face に送られます。会話やメモは送りません。").apply { setPadding(0, 0, 0, dp(12)) })
         said?.let { (t, tone) -> add(Alert(this@HubActivity, tone).apply { say(t); layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(12) } }) }
         val l = listing
         if (l != null) {
             if (found != null) add(flow(button("探した結果に戻る", icon = R.drawable.ic_chevron_left, small = true) { work?.cancel(); said = null; listing = null; reload() }))
             add(section(l.id, "ライセンス: ${l.license.ifEmpty { "記載なし" }}" + if (l.gated) "\n利用には、配布元のページでの同意と、アクセストークンが要ります。" else ""))
             add(flow(button("配布元のページ", icon = R.drawable.ic_open_in, small = true) { browse("https://huggingface.co/${l.id}") }, *(if (l.gated && app.settings.hubToken == null) arrayOf(button("トークンを入れる", icon = R.drawable.ic_key, small = true) { go(ApiKeysActivity::class.java) }) else emptyArray())))
-            if (l.files.isEmpty()) add(text("このアプリで使える形式（.litertlm）のファイルがありません。" + (if (l.others.isEmpty()) "" else "置いてあるのは ${l.others.joinToString("、")} です。") + "同じモデルを変換したものが、litert-community などで配られていることがあります。").apply { setPadding(0, dp(12), 0, 0) })
+            if (l.files.isEmpty()) add(text("このアプリで使える形式（.litertlm か .gguf）のファイルがありません。" + (if (l.others.isEmpty()) "" else "置いてあるのは ${l.others.joinToString("、")} です。") + "同じモデルを変換したものが、litert-community などで配られていることがあります。").apply { setPadding(0, dp(12), 0, 0) })
             // 使えるものを先に出す
             l.files.take(MAX_FILES).sortedBy { f -> checked[f.path].let { if (it == null) 1 else if (it.isSuccess) 0 else 2 } }.forEach { add(file(it)) }
             if (l.files.size > MAX_FILES) add(text("ほかに ${l.files.size - MAX_FILES}件あります。", Type.Detail))
@@ -133,7 +135,7 @@ class HubActivity : RowsActivity() {
 /** モデルでできることを、短い文にする。 */
 internal fun abilities(e: ModelEntry): String = listOfNotNull(
     "文字の会話", if (e.spec.seesImages) "画像" else null, if (e.spec.tools) "ツールと Web" else null, if (e.spec.thinking) "じっくり" else null,
-    if (e.spec.mtp) "MTP" else null).joinToString("・") + "\n動かす場所: ${if (e.spec.compute == com.mobilellm.core.Compute.Gpu) "GPU" else "CPU"}・context_length: 最大${e.spec.maxContextTokens}"
+    if (e.spec.mtp) "MTP" else null).joinToString("・") + "\nエンジン: ${e.spec.engine.label}・動かす場所: ${if (e.spec.compute == com.mobilellm.core.Compute.Gpu) "GPU" else "CPU"}・context_length: 最大${e.spec.maxContextTokens}"
 
 /** 容量と回線を確かめてから、ダウンロードを始める。[before] は、始める直前に行うこと。 */
 internal fun android.app.Activity.startModel(entry: ModelEntry, title: String, lead: String = "", before: () -> ModelEntry = { entry }) {

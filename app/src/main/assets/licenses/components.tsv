@@ -1,5 +1,6 @@
 組み込んだ部品	LiteRT-LM	Apache License 2.0 と、同梱する部品の各ライセンス	Google LLC。言語モデルを動かすエンジン	https://github.com/google-ai-edge/LiteRT-LM	litertlm-android.txt	com.google.ai.edge.litertlm
 組み込んだ部品	LiteRT	Apache License 2.0 と、同梱する部品の各ライセンス	Google LLC。LiteRT-LM が使う計算の部品	https://github.com/google-ai-edge/LiteRT	litert-api.txt	com.google.ai.edge.litert
+組み込んだ部品	llama.cpp b13792	MIT License と、同梱する部品の各ライセンス	Copyright (c) 2023-2026 The ggml authors。GGUF 形式のモデルを動かすエンジン	https://github.com/ggml-org/llama.cpp	llama.cpp.txt	
 組み込んだ部品	Kotlin	Apache License 2.0	JetBrains s.r.o. と Kotlin の開発者	https://github.com/JetBrains/kotlin	apache-2.0.txt	org.jetbrains.kotlin,org.jetbrains
 組み込んだ部品	kotlinx.coroutines、kotlinx.serialization	Apache License 2.0	JetBrains s.r.o. と開発者	https://github.com/Kotlin	apache-2.0.txt	org.jetbrains.kotlinx
 組み込んだ部品	AndroidX（SQLite ほか）	Apache License 2.0。SQLite 本体は著作権を放棄したもの（パブリックドメイン）	The Android Open Source Project	https://developer.android.com/jetpack/androidx	apache-2.0.txt	androidx.
