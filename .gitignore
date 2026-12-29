@@ -3,3 +3,7 @@
 build/
 .cache/
 local.properties
+dist/
+*.jks
+*.keystore
+signing.properties

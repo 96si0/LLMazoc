@@ -21,6 +21,14 @@
 - 12B はメモリ16GB の端末でだけ確かめました（context_length は4096か8192）。モデルを載せると GPU だけで約7.7GB を使います。E2B は約2.8GB です
 - 確認した機種は OPPO Find X9（Dimensity 9500）だけです
 
+## 入れ方
+
+1. [Releases](https://github.com/ku6si0/LLMazoc/releases) から `LLMazoc-<版>.apk` を端末に取得します
+2. ファイルを開き、求められたら、開いたアプリ（ブラウザーなど）に「不明なアプリのインストール」を許可します。Google Play を通さないアプリなので、確認や警告が出ることがあります
+3. LLMazoc を開き、上の「12B」を押して「モデル」の画面へ進み、モデルを取得します。初めは E2B（2.48GB）が向いています。12B は6.88GB で、メモリ16GB の端末向けです
+
+新しい版は、上書きで入れれば会話もモデルも残ります。自分でビルドした版とは署名が違うので、上書きできません。入れ替えるときは、先に会話を書き出してからアンインストールしてください。
+
 ## ビルド
 
 JDK 17 以降と Android SDK（API 35）が必要です。`local.properties` に SDK の場所を書くか、環境変数 `ANDROID_HOME` を設定してください。
@@ -38,6 +46,8 @@ JDK 17 以降と Android SDK（API 35）が必要です。`local.properties` に
 ```
 
 できた APK を入れて開き、「モデル」の画面からモデルを取得すると使えます。
+
+配布用の APK は `./gradlew :app:assembleRelease` で作ります。署名の鍵は、ユーザーフォルダーの `.android/llmazoc/signing.properties`（`file`、`alias`、`password`）から読みます。なければ、署名のない APK ができます。`-Ptrial` を付けると別のアプリとして入るので、普段の版を残したまま試せます。
 
 ## 構成
 

@@ -46,7 +46,10 @@ class HubActivity : RowsActivity() {
             isSingleLine = true; imeOptions = EditorInfo.IME_ACTION_SEARCH; setCompoundDrawablesRelative(icon(R.drawable.ic_search), null, null, null); compoundDrawablePadding = dp(10)
             setOnEditorActionListener { _, _, _ -> look(); true }
         }
-        addView(words); addView(flow(button("LiteRT-LM 形式を探す", Kind.Accent, R.drawable.ic_search, small = true) { engine = EngineKind.LiteRt; look() }, button("GGUF 形式を探す", icon = R.drawable.ic_search, small = true) { engine = EngineKind.LlamaCpp; look() }))
+        addView(words)
+        // 切り替えたら、前の形式の結果を消して探し直す
+        addView(flow(segments("探す形式", listOf("LiteRT-LM 形式", "GGUF 形式"), FORMATS.indexOf(engine)) { engine = FORMATS[it]; work?.cancel(); said = null; found = null; listing = null; reload(); look() },
+            button("探す", Kind.Accent, R.drawable.ic_search, small = true) { look() }))
     }
 
     private fun look() {
@@ -129,7 +132,7 @@ class HubActivity : RowsActivity() {
 
     private fun browse(url: String) = try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (e: ActivityNotFoundException) { toast("ブラウザーを開けませんでした。") }
 
-    private companion object { const val MAX_FILES = 24 }
+    private companion object { const val MAX_FILES = 24; val FORMATS = listOf(EngineKind.LiteRt, EngineKind.LlamaCpp) }
 }
 
 /** モデルでできることを、短い文にする。 */

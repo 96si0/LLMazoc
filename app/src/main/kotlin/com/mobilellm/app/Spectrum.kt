@@ -165,6 +165,15 @@ fun Context.toggle(name: String, icon: Int, onClick: (CompoundButton) -> Unit): 
     isClickable = true; isFocusable = true; setOnClickListener { onClick(this) }
 }
 
+/** 横に並べて1つだけ選ぶボタン。選んでいるものは地の色が変わる。選んであるものを押したときも [choose] を呼ぶ。 */
+fun Context.segments(name: String, options: List<String>, at: Int, choose: (Int) -> Unit) = RadioGroup(this).apply {
+    orientation = LinearLayout.HORIZONTAL; contentDescription = name
+    options.forEachIndexed { i, o -> addView(RadioButton(context, null, 0).apply {
+        buttonDrawable = null; dress(Kind.Action, true); text = o; id = i + 1; isChecked = i == at
+        isClickable = true; isFocusable = true; setOnClickListener { choose(i) }
+    }, RadioGroup.LayoutParams(WRAP_CONTENT, WRAP_CONTENT).apply { if (i > 0) marginStart = dp(8) }) }
+}
+
 // ---- 入と切、選択 ----
 
 private enum class Shape { Switch, Box, Dot }

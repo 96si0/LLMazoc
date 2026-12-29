@@ -1,3 +1,4 @@
+import java.util.Properties
 import java.util.zip.ZipFile
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.api.artifacts.result.ResolvedComponentResult
@@ -16,10 +17,23 @@ android {
         applicationId = "com.mobilellm.app"
         minSdk = 34
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "1.0.0"
         ndk { abiFilters += "arm64-v8a" }
     }
+    // 署名の鍵はリポジトリの外に置く。なければ、署名のない APK ができる
+    val signing = File(System.getProperty("user.home"), ".android/llmazoc/signing.properties").takeIf { it.isFile }?.let { f -> Properties().apply { f.reader().use { load(it) } } to f.parentFile }
+    if (signing != null) signingConfigs.create("release") {
+        val (p, dir) = signing
+        storeFile = dir.resolve(p.getProperty("file")); storePassword = p.getProperty("password"); keyAlias = p.getProperty("alias"); keyPassword = p.getProperty("password")
+    }
+    buildTypes.getByName("release") {
+        signingConfig = signingConfigs.findByName("release")
+        // 開発用の版を消さずに、配布用の版を試すため（-Ptrial）
+        if (providers.gradleProperty("trial").isPresent) applicationIdSuffix = ".trial"
+    }
+    // Google Play 向けの、中身を読めない依存関係の情報は付けない
+    dependenciesInfo { includeInApk = false; includeInBundle = false }
     // llama.cpp の実行ファイルは、端末に取り出して置かないと起動できない
     packaging { jniLibs { useLegacyPackaging = true } }
     // 端末での確認には、計測アプリと同じ問題を使う
