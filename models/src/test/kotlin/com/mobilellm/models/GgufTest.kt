@@ -28,8 +28,11 @@ class GgufTest {
         val got = store.receive(body.inputStream(), body.size.toLong())
         val e = ModelRegistry(own).add(ModelRegistry.entry("Qwen3-0.6B-Q8_0.gguf", got.bytes, got.sha256, got.info)); store.adopt(got, e)
         assertEquals(FileStatus.Installed, store.status(e)); assertTrue(e.spec.fileName.endsWith(".gguf"))
-        assertEquals(EngineKind.LlamaCpp, e.spec.engine); assertEquals(Compute.Cpu, e.spec.compute); assertTrue(e.spec.tools && e.spec.thinking && !e.spec.seesImages); assertEquals("Qwen3-0.6B-Q8_0", e.spec.label)
+        assertEquals(EngineKind.LlamaCpp, e.spec.engine); assertEquals(Compute.Gpu, e.spec.compute); assertTrue(e.spec.cpuFallback); assertTrue(e.spec.tools && e.spec.thinking && !e.spec.seesImages); assertEquals("Qwen3-0.6B-Q8_0", e.spec.label)
         assertEquals(e, ModelRegistry(own).find(e.spec.id), "開き直しても同じ")
+        // GPU に対応する前に加えたものも、選び直せる
+        own.writeText(own.readText().replace("\"gpu\":true", "\"gpu\":false").replace("\"compute\":\"Gpu\"", "\"compute\":\"Cpu\""))
+        ModelRegistry(own).find(e.spec.id)!!.let { assertEquals(Compute.Cpu, it.spec.compute); assertTrue(it.info!!.gpu) }
         // 対応する前に保存した一覧も読める
         own.writeText(own.readText().replace(",\"engine\":\"LlamaCpp\"", "")); assertEquals(EngineKind.LiteRt, ModelRegistry(own).find(e.spec.id)!!.spec.engine)
         dir.deleteRecursively(); Unit

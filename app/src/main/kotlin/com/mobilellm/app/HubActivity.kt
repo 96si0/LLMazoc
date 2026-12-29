@@ -86,7 +86,7 @@ class HubActivity : RowsActivity() {
     override fun onDestroy() { if (isFinishing) work?.cancel(); super.onDestroy() }
 
     override suspend fun rows(): List<View> = buildList {
-        if (said == null && found == null && listing == null) add(text("モデルを探します。LiteRT-LM 形式（.litertlm）は GPU で動き、速く使えます。GGUF 形式（.gguf）は種類が多い代わりに CPU で動き、画像は読めません。探す語は Hugging Face に送られます。会話やメモは送りません。").apply { setPadding(0, 0, 0, dp(12)) })
+        if (said == null && found == null && listing == null) add(text("モデルを探します。LiteRT-LM 形式（.litertlm）は速く、画像も読めるものがあります。GGUF 形式（.gguf）は種類が多い代わりに、画像は読めません。探す語は Hugging Face に送られます。会話やメモは送りません。").apply { setPadding(0, 0, 0, dp(12)) })
         said?.let { (t, tone) -> add(Alert(this@HubActivity, tone).apply { say(t); layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(12) } }) }
         val l = listing
         if (l != null) {

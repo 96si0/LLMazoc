@@ -8,7 +8,7 @@ import run_bench as b
 APP = "com.mobilellm.app"
 p = argparse.ArgumentParser()
 p.add_argument("mode", choices=["quality", "scenario", "switch", "calendar", "tools", "talk", "calls", "deny", "tune", "hard", "ctx", "seeds", "thought", "image", "agent", "voice", "chat"])
-p.add_argument("model", choices=["e2b", "12b", "gguf"])
+p.add_argument("model", choices=["e2b", "12b", "gguf", "gguf-cpu"])
 p.add_argument("--kinds", default="copy,extract,extract_long,tool")
 p.add_argument("--steps"); p.add_argument("--tune", help="例: k=1,p=1,think=512。省くと初期値"); p.add_argument("--limit", type=int)
 p.add_argument("--full", action="store_true", help="問題を全部解く。省くと半分だけ")

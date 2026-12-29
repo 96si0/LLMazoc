@@ -111,9 +111,10 @@ class ModelRegistry(private val file: File) {
         val n = o.getValue("info").jsonObject
         fun b(k: String) = n.getValue(k).jsonPrimitive.boolean
         fun i(k: String) = n.getValue(k).jsonPrimitive.int.takeIf { it > 0 }
-        val info = ModelInfo(i("maxTokens"), b("gpu"), b("cpu"), b("images"), b("mtp"), b("thinking"), b("tools"), b("gemma4"), i("topK"),
-            // llama.cpp に対応する前に加えたものには、書いていない
-            n["engine"]?.let { EngineKind.valueOf(it.jsonPrimitive.content) } ?: EngineKind.LiteRt)
+        // llama.cpp に対応する前に加えたものには、書いていない
+        val engine = n["engine"]?.let { EngineKind.valueOf(it.jsonPrimitive.content) } ?: EngineKind.LiteRt
+        // GGUF は、GPU に対応する前に加えたものでも、GPU を選べるようにする
+        val info = ModelInfo(i("maxTokens"), b("gpu") || engine == EngineKind.LlamaCpp, b("cpu"), b("images"), b("mtp"), b("thinking"), b("tools"), b("gemma4"), i("topK"), engine)
         val bytes = o.getValue("bytes").jsonPrimitive.long
         return ModelEntry(spec(OwnSettings(s("label"), Compute.valueOf(s("compute")), o.getValue("useTools").jsonPrimitive.boolean), s("sha256"), bytes, info),
             s("repo"), s("revision"), bytes, s("sha256"), s("license"), s("path"), true, info)

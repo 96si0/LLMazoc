@@ -1,5 +1,6 @@
 package com.mobilellm.engine
 
+import com.mobilellm.core.Compute
 import com.mobilellm.core.LoadedModel
 import com.mobilellm.core.ModelBackend
 import com.mobilellm.core.ModelSpec
@@ -13,7 +14,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
- * llama.cpp による推論。GGUF 形式を CPU で動かす。
+ * llama.cpp による推論。GGUF 形式を GPU（Vulkan）か CPU で動かす。
  * 配布元の llama-server を別のプロセスとして動かし、アプリだけが触れる場所に置いた UNIX ソケットで話す。
  * ネットワークの口は開かない。エンジンが異常終了しても、アプリは落ちない。
  * [libs] は、アプリに入れた実行ファイルの置き場所。[find] はモデルのファイル名から実際の場所を返す。
@@ -28,7 +29,12 @@ class LlamaCppBackend(private val libs: File, private val dir: File, private val
             "--ctx-size", "${spec.contextTokens}", "--parallel", "1", "--threads", "$WRITING", "--threads-batch", "$READING",
             // 使い終えた会話を別に取っておく機能は、メモリを使うだけなので切る
             "--cache-ram", "0", "--ctx-checkpoints", "4", "--no-ui", "--no-slots", "--prompt-hints", "off",
-        ).directory(dir).redirectErrorStream(true).apply { environment()["LD_LIBRARY_PATH"] = libs.path }.start()
+            // GPU を名指しするので、使えなければ起動に失敗し、CPU の予備に切り替わる
+            *(if (spec.compute == Compute.Gpu) arrayOf("--device", "Vulkan0", "--gpu-layers", "all") else arrayOf("--device", "none")),
+        ).directory(dir).redirectErrorStream(true).apply { environment()["LD_LIBRARY_PATH"] = libs.path
+            // Mali では、この機能を使うと入力の処理が約3分の1の速さになる（llama.cpp の issue 30006）
+            environment()["GGML_VK_DISABLE_COOPMAT"] = "1"
+        }.start()
         val said = ArrayDeque<String>()
         // 読み続けないと、出力が詰まって止まる。記録には会話の内容を含みうるので、失敗の原因を示す分しか残さない
         thread(name = "llama-log", isDaemon = true) {

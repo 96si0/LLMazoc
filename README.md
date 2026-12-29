@@ -11,7 +11,7 @@
 - じっくり: 考えてから答え、その答えを自分で見直します
 - 添付: 画像、PDF、テキスト
 - Web: 8つの検索サービスから選べます。キーが要るものは、自分のキーを入れて使います
-- モデルの取り込み: Hugging Face から探すか、端末にある `.litertlm` か `.gguf` を選びます。形式に合わせて推論エンジンが切り替わります。`.gguf` は CPU で動き、画像は読めません
+- モデルの取り込み: Hugging Face から探すか、端末にある `.litertlm` か `.gguf` を選びます。形式に合わせて推論エンジンが切り替わります。`.gguf` も GPU（Vulkan）で動きますが、画像は読めません
 - バックグラウンド: 画面を消しても返答を続けます。常駐を選ぶと、通知から話しかけられます
 - 返答の設定: temperature、top_p、top_k、thinking_budget、context_length など
 
@@ -29,7 +29,7 @@ JDK 17 以降と Android SDK（API 35）が必要です。`local.properties` に
 ./gradlew :app:assembleDebug
 ```
 
-最初のビルドでは、llama.cpp のビルド済みの部品（89MB）を GitHub から取得し、SHA-256 を照合します。
+最初のビルドでは、llama.cpp のビルド済みの部品（89MB）を GitHub から取得し、SHA-256 を照合します。GPU 用の部品は配布されていないため、同じ版のソースから作ったものを `engine/src/main/jniLibs` に入れてあります。作り直すときは `engine/vulkan/build.sh` を使います。
 
 テストは PC 上で動きます。
 

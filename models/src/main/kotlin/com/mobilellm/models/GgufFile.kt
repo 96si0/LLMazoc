@@ -29,7 +29,7 @@ object GgufFile {
         if (m.architecture == "clip") throw UnusableModel("画像を読むための部品です。会話用の本体のファイルを選んでください。")
         if (t.isNullOrBlank()) throw UnusableModel("会話の書き方の決まりが入っていないファイルです。会話用（instruct、it など）のモデルを選んでください。")
         return ModelInfo(
-            m.contextLength?.takeIf { it > 0 }?.coerceAtMost(Int.MAX_VALUE.toLong())?.toInt(), gpu = false, cpu = true, images = false, mtp = false,
+            m.contextLength?.takeIf { it > 0 }?.coerceAtMost(Int.MAX_VALUE.toLong())?.toInt(), gpu = true, cpu = true, images = false, mtp = false,
             thinking = listOf("enable_thinking", "<think>", "reasoning_content").any { it in t }, tools = Regex("\\btools\\b").containsMatchIn(t), gemma4 = false,
             topK = m.topK?.takeIf { it > 0 } ?: if (m.architecture == "gemma4") 64 else null, engine = EngineKind.LlamaCpp,
         )
