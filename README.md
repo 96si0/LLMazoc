@@ -1,4 +1,4 @@
-# 端末内アシスタント
+# LLMazoc
 
 言語モデルを Android 端末の中だけで動かす、ツールを使えるアシスタントです。推論には [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) を使い、公式の Gemma 4 12B と E2B を切り替えて動かします。
 

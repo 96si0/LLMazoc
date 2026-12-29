@@ -10,5 +10,5 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories { google(); mavenCentral() }
 }
-rootProject.name = "MobileLlmHarness"
+rootProject.name = "LLMazoc"
 include(":core", ":engine", ":models", ":data", ":tools", ":web", ":app")
