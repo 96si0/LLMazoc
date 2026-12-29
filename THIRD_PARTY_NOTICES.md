@@ -16,6 +16,7 @@
 | [Guava、Error Prone annotations、J2ObjC annotations](https://github.com/google/guava) | Apache License 2.0 | The Guava Authors、The Error Prone Authors、Google Inc. |
 | [JSpecify](https://jspecify.dev) | Apache License 2.0 | The JSpecify Authors |
 | [jsoup](https://jsoup.org) | MIT License | Copyright (c) 2009-2026 Jonathan Hedley。Web のページを読む部品 |
+| [RaTeX](https://github.com/erweixin/RaTeX) 0.1.16 | MIT License。数式の書体（KaTeX）は SIL Open Font License 1.1 | Copyright (c) erweixin、The KaTeX authors。数式を描く部品。全文は app/src/main/assets/licenses/ratex.txt |
 
 ## デザインの素材
 

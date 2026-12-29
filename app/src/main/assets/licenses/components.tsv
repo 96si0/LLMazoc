@@ -8,6 +8,7 @@
 組み込んだ部品	Guava、Error Prone annotations、J2ObjC annotations	Apache License 2.0	The Guava Authors、The Error Prone Authors、Google Inc.	https://github.com/google/guava	apache-2.0.txt	com.google.guava,com.google.errorprone,com.google.j2objc
 組み込んだ部品	JSpecify	Apache License 2.0	The JSpecify Authors	https://jspecify.dev	apache-2.0.txt	org.jspecify
 組み込んだ部品	jsoup	MIT License	Copyright (c) 2009-2026 Jonathan Hedley。Web のページを読む部品	https://jsoup.org	jsoup.txt	org.jsoup
+組み込んだ部品	RaTeX 0.1.16	MIT License。数式の書体（KaTeX）は SIL Open Font License 1.1	Copyright (c) erweixin、The KaTeX authors。数式を描く部品	https://github.com/erweixin/RaTeX	ratex.txt	io.github.erweixin
 デザインの素材	Spectrum Tokens 15.9.1	Apache License 2.0	Copyright Adobe。色と寸法に使用	https://github.com/adobe/spectrum-design-data	apache-2.0.txt	
 デザインの素材	Spectrum CSS Workflow Icons 5.0.0	Apache License 2.0	Copyright Adobe。Android の形式に変換して使用	https://github.com/adobe/spectrum-css	apache-2.0.txt	
 デザインの素材	Source Code Pro	SIL Open Font License 1.1	Copyright 2023 Adobe。コードの書体	https://github.com/adobe-fonts/source-code-pro	source-code-pro.txt	

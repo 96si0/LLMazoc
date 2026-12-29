@@ -283,7 +283,7 @@ class MainActivity : Activity() {
         tray("この返答の操作", buildList {
             if (m.text.isNotBlank()) {
                 if (m.blocks.isNotEmpty()) add(Item("コードをコピー", R.drawable.ic_copy) { copy(m.blocks.joinToString("\n\n")) })
-                add(Item("読み上げる", R.drawable.ic_volume_two) { app.voice.speak(t.id, m.text) { chat.notice(it) } })
+                add(Item("読み上げる", R.drawable.ic_volume_two) { app.voice.speak(t.id, Markdown.spoken(t.end?.text.orEmpty())) { chat.notice(it) } })
                 add(Item("メモに保存", R.drawable.ic_sticky_note) { ui?.launch { app.notes.save(t.user.lineSequence().first().take(30), m.text); toast("メモに保存しました。", Tone.Positive) } })
             }
             add(Item(if (others.size == 1) "${others[0].label} で作り直す" else "別のモデルで作り直す", R.drawable.ic_refresh, enabled = idle) { if (others.size == 1) redo(t, others[0]) else pick("どのモデルで作り直しますか", others.map { it.label }) { redo(t, others[it]) } })
@@ -455,13 +455,18 @@ class MainActivity : Activity() {
                 if (lines.getChildAt(i)?.tag != key) { if (i < lines.childCount) lines.removeViewAt(i); lines.addView(turnRow(line.turn, busy).apply { tag = key }, i) }
                 return@forEachIndexed
             }
+            if (line.spoken) {
+                if (lines.getChildAt(i) !is Reply) { if (i < lines.childCount) lines.removeViewAt(i); lines.addView(Reply(this) { copy(it); toast("コピーしました。") }, i) }
+                (lines.getChildAt(i) as Reply).show(describe(line))
+                return@forEachIndexed
+            }
             if (lines.getChildAt(i).let { it != null && it !is Bubble }) lines.removeViewAt(i)
             val view = if (i < lines.childCount && lines.getChildAt(i) is Bubble) lines.getChildAt(i) as Bubble else bubble().also { lines.addView(it, i) }
             val text = if (line.thought != null) describeThought(line.thought, i in opened, busy && c.lines.drop(i).none { it.spoken }) else describe(line)
-            view.dress(if (line.thought != null) Look.Thought else if (line.tool != null) Look.Record else if (line.fromUser) Look.Mine else Look.Reply)
+            view.dress(if (line.thought != null) Look.Thought else if (line.tool != null) Look.Record else Look.Mine)
             view.mark = if (line.thought != null) R.drawable.ic_lightbulb else line.tool?.let { toolIcon(it) } ?: 0
             view.tail = if (line.thought == null) 0 else if (i in opened) R.drawable.ic_chevron_up else R.drawable.ic_chevron_down
-            if (view.raw != text || view.plain != !line.spoken) { view.raw = text; view.plain = !line.spoken; view.text = if (line.spoken) decorate(text) else text }
+            if (view.raw != text) { view.raw = text; view.text = text }
             val url = line.tool?.source?.substringAfter('\n', "")?.takeIf { it.startsWith("https://") || it.startsWith("http://") }
             val pages = line.tool?.takeIf { it.name == "web_search" }?.source?.lines()?.filter { '\t' in it }?.map { it.substringBefore('\t') to it.substringAfter('\t') }.orEmpty()
             view.setTextIsSelectable(line.thought == null && url == null && pages.isEmpty())
@@ -473,16 +478,16 @@ class MainActivity : Activity() {
             })
             view.isClickable = line.thought != null || url != null || pages.isNotEmpty()
             showPicture(view, line.files.firstOrNull { it.kind == FileKind.Image }?.path)
-            view.contentDescription = (if (line.fromUser) "自分: " else if (line.tool != null) "記録: " else if (line.thought != null) "" else "返答: ") + view.text
+            view.contentDescription = (if (line.fromUser) "自分: " else if (line.tool != null) "記録: " else "") + view.text
         }
         showStatus(c, e)
     }
 
-    private enum class Look { Mine, Reply, Record, Thought }
+    private enum class Look { Mine, Record, Thought }
 
-    /** 会話の中の1つ。[raw] は、装飾する前の文。[mark] は文の前、[tail] は右端に置くアイコン。 */
+    /** 会話の中の1つ。モデルの返答は [Reply] で出す。[raw] は、出している文。[mark] は文の前、[tail] は右端に置くアイコン。 */
     private class Bubble(context: Context) : TextView(context) {
-        var raw: String? = null; var plain = true; var picture: String? = null
+        var raw: String? = null; var picture: String? = null
         var mark = 0; set(v) { if (field != v) { field = v; front = art(v); invalidate() } }
         var tail = 0; set(v) { if (field != v) { field = v; back = art(v); invalidate() } }
         private var front: Drawable? = null; private var back: Drawable? = null
@@ -493,9 +498,9 @@ class MainActivity : Activity() {
             if (look == l) return
             look = l; val note = l == Look.Record || l == Look.Thought
             type(if (note) Type.Detail else Type.Body)
-            background = when (l) { Look.Mine -> context.surface(R.color.gray_100, 16); Look.Reply -> null; else -> context.surface(R.color.layer_1, 10) }
+            background = when (l) { Look.Mine -> context.surface(R.color.gray_100, 16); else -> context.surface(R.color.layer_1, 10) }
             fun d(v: Int) = context.dp(v)
-            when (l) { Look.Mine -> setPadding(d(16), d(9), d(16), d(9)); Look.Reply -> setPadding(0, d(2), 0, d(2)); Look.Record -> setPadding(d(40), d(9), d(12), d(9)); Look.Thought -> setPadding(d(40), d(9), d(38), d(9)) }
+            when (l) { Look.Mine -> setPadding(d(16), d(9), d(16), d(9)); Look.Record -> setPadding(d(40), d(9), d(12), d(9)); Look.Thought -> setPadding(d(40), d(9), d(38), d(9)) }
             layoutParams = LinearLayout.LayoutParams(if (l == Look.Mine) WRAP_CONTENT else MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = d(if (note) 8 else 12); if (l == Look.Mine) { gravity = Gravity.END; marginStart = d(48) } }
         }
 

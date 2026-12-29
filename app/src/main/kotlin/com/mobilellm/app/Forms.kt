@@ -57,7 +57,7 @@ fun Activity.form(title: String, entries: List<Entry>, yes: String = "保存", a
     }
 }
 
-/** 装飾記号を、文字の太さや背景に直す。 */
+/** 装飾記号を文字の太さや背景に、数式を組んだ形に直す。 */
 fun Context.decorate(source: String): CharSequence {
     val m = Markdown.parse(source)
     if (m.spans.isEmpty()) return m.text
@@ -72,6 +72,8 @@ fun Context.decorate(source: String): CharSequence {
                 Markdown.Style.Block -> set(TypefaceSpan(resources.getFont(R.font.source_code_pro)), RelativeSizeSpan(0.88f), LeadingMarginSpan.Standard(dp(12)), Panel(getColor(R.color.layer_1), dp(8).toFloat(), dp(8), s.start, s.end))
                 Markdown.Style.Quote -> set(QuoteSpan(getColor(R.color.gray_400), dp(3), dp(12)))
                 Markdown.Style.Strike -> set(StrikethroughSpan())
+                // 描けない式は、書かれたままにする
+                Markdown.Style.Math -> formulaSpan(s.latex, s.wide)?.let { set(it) }
             }
         }
     }

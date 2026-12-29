@@ -43,8 +43,50 @@ class CheckActivity : Activity() {
             "gguf", "gguf-cpu" -> ModelSpec("check-gguf", "GGUF", "gemma-4-E2B-it-Q4_0.gguf", if (intent.getStringExtra("model") == "gguf") Compute.Gpu else Compute.Cpu, false, Limits.Gemma12B, topK = 1, seesImages = false, engine = EngineKind.LlamaCpp)
             else -> Models.GemmaE2B
         }
+        if (intent.getStringExtra("mode") == "look") return look(intent.getIntExtra("limit", 0))
         if (intent.getStringExtra("mode") == "chat") { CoroutineScope(Dispatchers.Main).launch { chat(spec, intent.getStringExtra("steps")!!.split(",")) }; return }
         CoroutineScope(Dispatchers.Default).launch { app.chat.occupy { withContext(Dispatchers.Default) { check(spec) } } }
+    }
+
+    /** 数式と表の見た目を確かめる。モデルは使わない。 */
+    private fun look(n: Int) {
+        val deep = "\\sqrt{".repeat(38) + "x" + "}".repeat(38)
+        val texts = listOf(
+            """2次方程式 ${'$'}ax^2+bx+c=0${'$'} の解は、${'$'}a \neq 0${'$'} のとき次のとおりです。
+${'$'}${'$'}x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}${'$'}${'$'}
+ここで判別式 ${'$'}D = b^2-4ac${'$'} の符号により、解の個数が ${'$'}\frac{1}{2}${'$'} や ${'$'}\sum_{k=1}^{n} k${'$'} のような行の高い式でも、前後の行と重ならないことを確かめます。
+
+| 条件 | 解 | 個数 |
+|:--|:-:|--:|
+| ${'$'}D>0${'$'} | 異なる**2つの実数解** | 2 |
+| ${'$'}D=0${'$'} | 重解 ${'$'}-\frac{b}{2a}${'$'} | 1 |
+| ${'$'}D<0${'$'} | 実数解なし | 0 |
+
+値段の ${'$'}5 と ${'$'}10 は、そのまま出ます。""",
+            """\[ \int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}, \quad \lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n = e, \quad \sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6} \]
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}
+\begin{cases} x+y=3 \\ x-y=1 \end{cases}
+${'$'}${'$'}
+\begin{aligned}
+f(x) &= (x+1)^2 \\
+&= x^2+2x+1
+\end{aligned}
+${'$'}${'$'}
+${'$'}${'$'}速度 = \frac{\text{距離}}{\text{時間}}${'$'}${'$'}
+| 項目 | E2B の特徴 | 12B の特徴 | 向いている使い方 | 備考 |
+|---|---|---|---|---|
+| 速さ | 短い質問なら1秒ほどで返る | 10秒ほどかかる | 急ぐときは E2B、難しい依頼は 12B | 温度で変わる |
+| 大きさ | 2.48GB | 6.88GB | `context_length` は両方 4096 | ${'$'}\approx 2.8${'$'} 倍 |
+描けない式: ${'$'}\undefinedcommand{x}${'$'}
+${'$'}${'$'}\undefinedcommand{x}${'$'}${'$'}
+長い式 ${'$'}a_1+a_2+a_3+a_4+a_5+a_6+a_7+a_8+a_9+a_{10}+a_{11}+a_{12}+a_{13}+a_{14}+a_{15}${'$'} は縮めます。""",
+            "深い式 ${'$'}${'$'}$deep${'$'}${'$'}\n${'$'}${'$'}$deep${'$'}${'$'}")
+        val reply = Reply(this) { android.util.Log.i("look", "写す: $it") }
+        setContentView(android.widget.ScrollView(this).apply { setPadding(dp(16), dp(60), dp(16), dp(30)); addView(reply) })
+        // 1文字ずつ届くときと同じように、途中の形も描いてみる
+        val t = texts[n]; val began = System.nanoTime(); var i = 0
+        while (i < t.length) { i = minOf(t.length, i + 7); reply.show(t.take(i)) }
+        android.util.Log.i("look", "$n: ${t.length}字、${reply.childCount}個、${(System.nanoTime() - began) / 1_000_000}ミリ秒")
     }
 
     /** 時間を短くするため、ふだんは1つおきに半分だけ解く。全部解くのは "full" を付けたときだけ。 */

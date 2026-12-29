@@ -17,8 +17,8 @@ android {
         applicationId = "com.mobilellm.app"
         minSdk = 34
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.1.0"
         ndk { abiFilters += "arm64-v8a" }
     }
     // 署名の鍵はリポジトリの外に置く。なければ、署名のない APK ができる
@@ -84,4 +84,6 @@ dependencies {
     implementation(project(":tools"))
     implementation(project(":web"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
+    // 数式を描く。端末の中だけで動き、ブラウザーの部品を使わない
+    implementation("io.github.erweixin:ratex-android:0.1.16")
 }

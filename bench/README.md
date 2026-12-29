@@ -222,6 +222,17 @@ NPU（Qwen3 0.6B）: 同じ質問の前置きを伸ばすと、36・67・97ト�
 - 6144でも、短い日本語の会話3往復は2回とも正しく返った。短い試験だけでは見つからない
 - 画面を消した状態（USB 接続）では、4096の12B が長い返答を138秒、予約した短い依頼を57秒で終えた
 
+## 数式の書き方を指示に足した影響（12-29）
+
+「数式は LaTeX で書き、`$…$` か `$$…$$` で囲む」という指示を足した後の、話し言葉の依頼からのツール選び。問題は半分。
+
+| | 前からの11件 | 新しい7件 |
+|---|---:|---:|
+| E2B | 11/11 | 6/7（足す前は5/7） |
+| 12B | 11/11 | 6件まで解いて6件とも正解。制限時間で残り1件は未実施 |
+
+結果は `results/app-*-math.jsonl`。画面では、分割した文を少しずつ渡しながら、709字の返答（式7つと表1つ）を101回描き直して合計0.3秒だった。
+
 ## llama.cpp（Gemma 4 E2B Q4_0、12-29）
 
 ### CPU
@@ -286,6 +297,7 @@ GGUF 形式を動かす2つ目のエンジンの確認。`llama-server` b13792 �
   - 生成の異常終了を数える: `python tools/run_app.py seeds 12b --steps think --limit 8`
   - どの確認も `--tune k=1,p=1,seed=1,think=512` のように設定を変えられる。省くと初期値で動き、利用者が保存した設定は使わない
   - 見直し・添付・Web: `python tools/run_app.py agent e2b --steps deep2,file,web,page --timeout 900`。`deep2:1` のように書くと、その番号の問題だけを解き、考えた過程も記録する。画像とメモリ: `python tools/run_app.py image 12b --steps 280`
+  - 数式と表の見た目: `adb shell am start -n com.mobilellm.app/.CheckActivity --es mode look --ei limit 0 --es tag look`（`limit` は0から2。モデルは使わない）
   - 書き込みを断った後の返答: `python tools/run_app.py deny 12b`
   - 送信・中断・予約を、画面と同じ入口から通す: `python tools/run_app.py chat 12b --steps l,i,s,i --tune think=256`。会話が保存されるので、利用者の会話を退避してから使う。手順の文字は `CheckActivity` の `chat` に書いてある
   - 長い会話: `python tools/run_app.py talk 12b --limit 30 --timeout 1200`。`--steps notidy` を付けると、空き時間の要約をしない
